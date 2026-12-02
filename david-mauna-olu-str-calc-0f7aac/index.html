@@ -27,8 +27,10 @@ h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(
 .f select{text-align:left}
 .grp{font-family:Cinzel,serif;font-size:10px;letter-spacing:.18em;color:var(--gold);margin:12px 0 6px;border-top:1px solid var(--line);padding-top:9px}
 .grp:first-of-type{border-top:none;margin-top:0;padding-top:0}
-.snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--card)}
+.snap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--card)}
 .snap>div{padding:10px 10px 8px;border-right:1px solid #efe7d9;border-bottom:1px solid #efe7d9;background:#fff}
+.snap>div:nth-child(4n){border-right:none}
+@media(max-width:900px){.snap{grid-template-columns:repeat(2,1fr)}.snap>div:nth-child(4n){border-right:1px solid #efe7d9}.snap>div:nth-child(2n){border-right:none}}
 .snap .k{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .snap .v{font-family:"Playfair Display",serif;font-size:22px;margin-top:2px;white-space:nowrap}
 .snap .s{font-size:10.5px;color:var(--muted)}
@@ -45,6 +47,16 @@ tr.tot td{background:var(--leaf);font-weight:700}tr.key td{background:#F1E6D2;fo
 .btn{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:6px 12px;font:600 12px "Inter Tight";cursor:pointer}
 .sticky{position:sticky;top:0;z-index:2}
 footer{max-width:900px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:12px;text-align:center}
+.sitesel{width:100%;padding:8px 10px;border:1px solid #d9c9a8;background:#FFF8E1;font:500 13px "Inter Tight";text-align:left;margin:2px 0 10px}
+.strwarn{display:none;background:var(--sand);border:1px solid var(--gold);padding:10px 12px;margin-top:8px;font-size:13px;color:var(--ink);line-height:1.45}
+.strwarn.on{display:block}
+.regpair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--card);margin:10px 0 4px}
+.regpair>div{padding:10px 12px;background:#fff}
+.regpair>div+div{border-left:1px solid #efe7d9}
+.regpair .k{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.regpair .v{font-family:"Playfair Display",serif;font-size:22px;margin-top:2px}
+#strcard .f{margin-bottom:6px}
+#strcard .f label small{display:block;color:var(--muted);font-size:10.5px}
 </style></head><body>
 <header><div class="brand">TALK REALTY  ·  HONOLULU</div><div class="kicker">SHORT TERM RENTAL INVESTOR CALCULATOR</div>
 <h1>Change any number and watch where the money goes</h1><div class="rule"></div>
@@ -52,6 +64,28 @@ footer{max-width:900px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font
 <div class="wrap">
 <aside>
  <div class="card"><h4>PICK A HOME</h4><div class="tabs" id="tabs"></div><button class="btn" id="reset">Reset to starting numbers</button><div class="note" id="presetnote"></div></div>
+ <div class="card" id="strcard">
+  <h4>CITY STR REGISTRATION</h4>
+  <label style="font-size:13px;color:#2c2721;display:block;margin-bottom:2px">What this property needs</label>
+  <select class="sitesel" id="strsit">
+   <option value="resort_new">Resort-zone unit, new owner (first year)</option>
+   <option value="resort_renew">Resort-zone unit, same owner renewing</option>
+   <option value="hotel">Condotel in hotel program</option>
+   <option value="timeshare">Timeshare unit</option>
+   <option value="nuc">NUC holder (grandfathered)</option>
+   <option value="not_eligible">Not STR-eligible (most single-family homes)</option>
+   <option value="custom">Custom (edit the amounts yourself)</option>
+  </select>
+  <div class="regpair" id="regpair">
+   <div><div class="k">Year 1 (in cash invested)</div><div class="v" id="regy1v">$0</div><div class="s" style="font-size:10.5px;color:var(--muted);margin-top:2px">Paid at purchase or first registration</div></div>
+   <div><div class="k">Ongoing years (annual cost)</div><div class="v" id="regogv">$0</div><div class="s" style="font-size:10.5px;color:var(--muted);margin-top:2px">Included in the yearly net sheet</div></div>
+  </div>
+  <div class="f"><label>Year 1 City STR registration ($)<small>Included in cash invested, not deducted again in year 1 costs</small></label><input type="number" step="any" id="cityRegY1"></div>
+  <div class="f"><label>Ongoing City STR registration ($ per year)<small>Default is $500 plus the 2.35% City card fee, when required</small></label><input type="number" step="any" id="cityRegOngoing"></div>
+  <div class="f"><label>Building / AOAO STR fee ($ per year)<small>Optional building charge, separate from the City fee. Default $0</small></label><input type="number" step="any" id="aoaoStrFee"></div>
+  <div class="strwarn" id="strwarn"></div>
+  <div class="note" id="strfoot">City STR registration (if required) is a City and County of Honolulu DPP fee, not a payment to the building. Initial registration is $1,000. Annual renewal is $500. A 2.35% card service fee is added when you pay by card. A change in owner or operator requires a new initial registration, not a renewal. Legally established hotels, including condotel units operated as part of the hotel, timeshare units, and existing NUC holders are exempt. Source: the City STR FAQ at honolulu.gov/dpp/permitting/str/str-faq/</div>
+ </div>
  <div class="card" id="inputs"></div>
 </aside>
 <main>
@@ -61,18 +95,28 @@ footer{max-width:900px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font
   <div><label>GET and TAT<select id="shsel"><option value="1" selected>Guests pay on top</option><option value="0">I absorb them</option></select></label></div>
  </div></div>
  <div class="card"><h4>YOUR NUMBERS AT A GLANCE</h4><div class="snap" id="snap"></div><div class="note" id="snapnote"></div></div>
- <div class="card"><h4>THE NET SHEET, LINE BY LINE (PER YEAR)</h4><table id="net"></table><div class="note">ACTUAL = from a source document. ESTIMATE = our assumption. LAW = a published tax or fee rate. ( ) = money going out. Cash on cash = yearly cash flow / (down payment + closing costs + furnishing and setup).</div></div>
+ <div class="card"><h4>THE NET SHEET, LINE BY LINE (PER YEAR)</h4><table id="net"></table><div class="note">ACTUAL = from a source document. ESTIMATE = our assumption. LAW = a published tax rate (GET, TAT, or property tax). City STR registration (if required) is shown only when the situation calls for it, and the amount is always editable. ( ) = money going out. Cash on cash = yearly cash flow / (down payment + closing costs + furnishing and setup, including year 1 City STR registration when it applies).</div><div class="note" id="netnote"></div></div>
  <div class="card"><h4>MONTH BY MONTH CASH FLOW</h4><div id="chart"></div><table id="mtab" style="margin-top:6px"></table><div class="note" id="mnote"></div></div>
  <div class="card"><h4>BEST, EXPECTED, CONSERVATIVE</h4><table id="scen"></table></div>
  <div class="card"><h4>WHAT IT TAKES TO REACH 6% OR 8% CASH ON CASH (ALL CASH, SAME MANAGEMENT)</h4><table id="targ"></table><div class="note">Each line changes one thing and holds the rest. Price that works is arithmetic, not a valuation.</div></div>
  <div class="card"><h4>VERSUS SAVINGS OR TREASURIES (SAME ALL CASH AMOUNT)</h4><table id="sav"></table><div class="note">Rates as of Dec 1 2026: best no minimum savings 4.40% APY (WSJ Buyside Nov 25 2026; FDIC national average 0.39%), 6 month Treasury bill 4.552%, 10 year note 5.056% (CNBC, Morningstar). Edit them in the left panel. Interest is taxable; the home also offers appreciation and personal use.</div></div>
  <div class="card"><h4>FIVE YEAR PICTURE</h4><table id="five"></table><div class="note">Illustration with your appreciation, growth and selling cost inputs. Before income tax and before tax on a sale. Not a forecast.</div></div>
 </main></div>
-<footer>Estimates only. Not tax or legal advice. Not a promise of returns. Confirm every tax item with a CPA and every loan item with a lender. Tax rates: Hawaii DOTAX (TAT 11% from Jan 1 2026, GET pass on up to 4.712%), Honolulu Oahu TAT 3%, Honolulu Resolution 26-62 (property tax FY 2026 to 27), DPP STR registration fees. Christopher Strickland · Talk Realty · RS 87713 · 808.320.4509</footer>
+<footer>Estimates only. Not tax or legal advice. Not a promise of returns. Confirm every tax item with a CPA and every loan item with a lender. Tax rates: Hawaii DOTAX (TAT 11% from Jan 1 2026, GET pass on up to 4.712%), Honolulu Oahu TAT 3%, Honolulu Resolution 26-62 (property tax FY 2026 to 27). City STR registration, when required: DPP initial $1,000, renewal $500, plus a 2.35% card fee; see honolulu.gov/dpp/permitting/str/str-faq/. Christopher Strickland · Talk Realty · RS 87713 · 808.320.4509</footer>
 <script>
 const PRESETS={"40": {"name": "84-816 Maiola St #40", "actual": true, "note": "Income, nights, fees and HOA come from the seller's Airbnb and VRBO reports (ACTUAL). Insurance, utilities, cleaning, repairs and other costs are ESTIMATES.", "v": {"price": 1399000, "assessed": 1538000, "bldShare": 0.3739921976592978, "occ": 0.726027397260274, "adr": 404.49121, "stay": 4.1, "cleanFee": 200, "cleanCost": 200, "platform": 0.0469, "refunds": 0.015, "hoaMo": 556, "insurance": 3500, "elecMo": 300, "waterMo": 120, "netMo": 90, "supplies": 1800, "rm": 0.03, "capres": 0.02, "furn": 0.02, "acct": 1200, "setup": 0}}, "84": {"name": "84-84 Maiola Pl", "actual": false, "note": "No income reports yet for this home, so income is an ESTIMATE (area average). HOA is borrowed from #40. The home is subject to a rental lease at sale.", "v": {"price": 1485000, "assessed": 1607000, "bldShare": 0.38095830740510267, "occ": 0.726027397260274, "adr": 351.740267, "stay": 4.1, "cleanFee": 200, "cleanCost": 200, "platform": 0.0469, "refunds": 0.015, "hoaMo": 556, "insurance": 3500, "elecMo": 300, "waterMo": 120, "netMo": 90, "supplies": 1800, "rm": 0.03, "capres": 0.02, "furn": 0.02, "acct": 1200, "setup": 0}}};
 const GLOBAL={"get": 0.04712, "tat": 0.11, "otat": 0.03, "tv1": 9.0, "tv2": 11.5, "regRenew": 511.75000000000006, "regInit": 1048.5, "closeCash": 0.01, "closeFin": 0.025, "down": 0.25, "rateConv": 0.0725, "rateDscr": 0.06875, "term": 30, "incTax": 0.48, "depLife": 39.0, "app": 0.03, "gRev": 0.02, "gExp": 0.03, "sell": 0.06, "hysa": 0.044, "tbill": 0.04552, "t10": 0.05056};
 const SHARE=[0.09619864682181505, 0.09281477482305774, 0.08693328301569384, 0.09273420644213494, 0.0779901927332638, 0.11344028033929279, 0.11187604522367676, 0.05776752912164271, 0.07295466892558922, 0.041863330727483335, 0.0908627640900603, 0.06456427773628955];
+const CITY_INIT=1000*1.0235, CITY_RENEW=500*1.0235, LIC_SETUP=25;
+const STR_SITS={
+ resort_new:{y1:CITY_INIT,og:CITY_RENEW,warn:''},
+ resort_renew:{y1:0,og:CITY_RENEW,warn:'A change in owner or operator needs a new initial registration ($1,000 plus the card fee), not a renewal. Use "new owner (first year)" if this is a purchase.'},
+ hotel:{y1:0,og:0,warn:'City registration is not required for a legally established hotel, including an individually owned condotel unit that operates as part of the hotel. A building may still charge its own STR fee. Enter that on the Building / AOAO line if it applies.'},
+ timeshare:{y1:0,og:0,warn:'City registration is not required for a timeshare unit. A building may still charge its own STR fee. Enter that on the Building / AOAO line if it applies.'},
+ nuc:{y1:0,og:0,warn:'Existing nonconforming use certificate (NUC) holders do not register under the current City system, so no City registration fee is included. Confirm the certificate is current.'},
+ not_eligible:{y1:0,og:0,warn:'Under-30-day rentals are not allowed on Oahu outside STR-eligible (resort or mapped) areas, unless the property already holds a nonconforming use certificate (NUC). Most single-family homes are not eligible. Confirm on the City STR map or with the Land Use Permits Division at 808-768-8015 before using short-term figures.'},
+ custom:{y1:null,og:null,warn:'Edit the Year 1, ongoing, and Building / AOAO amounts to match this property.'}
+};
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const FIELDS=[
  ['grp','Revenue'],
@@ -84,9 +128,9 @@ const FIELDS=[
  ['hoaMo','HOA association + maintenance ($ per month)','$'],['insurance','Insurance, STR policy ($ per year)','$'],['elecMo','Electric ($ per month)','$'],['waterMo','Water and sewer ($ per month)','$'],['netMo','Internet and TV ($ per month)','$'],['supplies','Supplies ($ per year)','$'],
  ['rm','Repairs and maintenance (% of revenue)','%'],['capres','Capital reserve (% of revenue)','%'],['furn','Furnishing refresh (% of revenue)','%'],['acct','Accounting and GET / TAT filing ($ per year)','$'],
  ['grp','Hawaii taxes and fees (published rates)'],
- ['get','GET passed on / owed (%)','%','4.712% max pass on; 4.5% statutory'],['tat','State TAT 2026 (%)','%'],['otat','Oahu TAT (%)','%'],['tv1','Property tax, first $800,000 ($ per $1,000)','n2'],['tv2','Property tax, above $800,000 ($ per $1,000)','n2'],['regRenew','STR registration renewal ($ per year)','$','$500 + 2.35% city fee'],['regInit','STR registration + licenses, first year ($)','$'],
+ ['get','GET passed on / owed (%)','%','4.712% max pass on; 4.5% statutory'],['tat','State TAT 2026 (%)','%'],['otat','Oahu TAT (%)','%'],['tv1','Property tax, first $800,000 ($ per $1,000)','n2'],['tv2','Property tax, above $800,000 ($ per $1,000)','n2'],
  ['grp','Purchase and loan'],
- ['setup','Furnishing and setup if not included ($)','$'],['closeCash','Closing costs, all cash (% of price)','%'],['closeFin','Closing and loan costs, financed (% of price)','%'],['down','Down payment (% of price)','%'],['rateConv','Loan rate, conventional (%)','%'],['rateDscr','Loan rate, DSCR (%)','%'],['term','Loan term (years)','n'],
+ ['setup','Furnishing and setup if not included ($)','$'],['licSetup','GET and TAT license fees, first year ($)','$','State licenses, separate from City STR registration'],['closeCash','Closing costs, all cash (% of price)','%'],['closeFin','Closing and loan costs, financed (% of price)','%'],['down','Down payment (% of price)','%'],['rateConv','Loan rate, conventional (%)','%'],['rateDscr','Loan rate, DSCR (%)','%'],['term','Loan term (years)','n'],
  ['grp','Income tax and growth'],
  ['incTax','Income tax rate, illustration (%)','%'],['depLife','Depreciation life (years)','n'],['bldShare','Building share of assessed value (%)','%'],['app','Appreciation per year (%)','%'],['gRev','Revenue growth per year (%)','%'],['gExp','Expense growth per year (%)','%'],['sell','Cost of selling in year 5 (% of price)','%'],
  ['grp','Savings comparison rates'],
@@ -106,10 +150,10 @@ function year1(s,mg,o){o=o||{};const occ=o.occ!==undefined?o.occ:s.occ,adr=o.adr
  r.taxnet=r.getColl+r.tatColl+r.getPaid+r.tatPaid+r.otatPaid;
  r.platform=-r.gross*s.platform;r.refunds=-r.gross*s.refunds;r.cleancost=-stays*s.cleanCost;r.mgmt=-r.gross*mg;
  r.hoa=-12*s.hoaMo;r.ptax=-ptax(s.assessed,s);r.ins=-s.insurance;r.elec=-12*s.elecMo;r.water=-12*s.waterMo;r.net=-12*s.netMo;r.supplies=-s.supplies;
- r.rm=-r.gross*s.rm;r.capres=-r.gross*s.capres;r.furn=-r.gross*s.furn;r.reg=-s.regRenew;r.acct=-s.acct;
- r.costs=r.platform+r.refunds+r.cleancost+r.mgmt+r.hoa+r.ptax+r.ins+r.elec+r.water+r.net+r.supplies+r.rm+r.capres+r.furn+r.reg+r.acct;
+ r.rm=-r.gross*s.rm;r.capres=-r.gross*s.capres;r.furn=-r.gross*s.furn;r.cityReg=-(s.cityRegOngoing||0);r.aoao=-(s.aoaoStrFee||0);r.reg=r.cityReg+r.aoao;r.acct=-s.acct;
+ r.costs=r.platform+r.refunds+r.cleancost+r.mgmt+r.hoa+r.ptax+r.ins+r.elec+r.water+r.net+r.supplies+r.rm+r.capres+r.furn+r.cityReg+r.aoao+r.acct;
  r.noi=r.gross+r.taxnet+r.costs;r.cap=r.noi/s.price;
- r.setupTotal=s.setup+s.regInit;
+ r.setupTotal=(s.setup||0)+(s.licSetup||0)+(s.cityRegY1||0);
  const bs=s.bldShare;
  r.ac={cash:s.price*(1+s.closeCash)+r.setupTotal};r.ac.dep=s.price*(1+s.closeCash)*bs/s.depLife;r.ac.taxable=r.noi-r.ac.dep;r.ac.tax=Math.max(0,r.ac.taxable)*s.incTax;
  r.ac.cf=r.noi;r.ac.at=r.noi-r.ac.tax;r.ac.ds=0;r.ac.dscr=null;r.ac.intr=0;
@@ -129,11 +173,32 @@ function build(){
  box.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{const t=i.dataset.t;let v=parseFloat(i.value);if(isNaN(v))v=0;S[i.dataset.k]=(t==='%')?v/100:v;run()}));
  const tabs=$('tabs');Object.keys(PRESETS).forEach(k=>{const b=document.createElement('button');b.className='tab';b.textContent=PRESETS[k].name;b.onclick=()=>{cur=k;load();};b.dataset.k=k;tabs.appendChild(b)});
  $('reset').onclick=load;['mgsel','finsel','shsel'].forEach(id=>$(id).addEventListener('change',run));
+ $('strsit').addEventListener('change',()=>applySit($('strsit').value,true));
+ ['cityRegY1','cityRegOngoing','aoaoStrFee'].forEach(id=>$(id).addEventListener('input',()=>{
+  const v=parseFloat($(id).value);S[id]=isNaN(v)?0:v;
+  if(id!=='aoaoStrFee'){const sit=STR_SITS[$('strsit').value];
+   if(sit&&$('strsit').value!=='custom'&&(approx(S.cityRegY1,sit.y1)===false||approx(S.cityRegOngoing,sit.og)===false)){$('strsit').value='custom';S.strSit='custom';applySit('custom',false)}}
+  run()}));
+}
+function approx(a,b){if(b===null||b===undefined)return true;return Math.abs((a||0)-(b||0))<0.05}
+function fillRegInputs(){$('cityRegY1').value=+(S.cityRegY1||0).toFixed(2);$('cityRegOngoing').value=+(S.cityRegOngoing||0).toFixed(2);$('aoaoStrFee').value=+(S.aoaoStrFee||0).toFixed(2);
+ $('regy1v').textContent=fmt(S.cityRegY1||0);$('regogv').textContent=fmt(S.cityRegOngoing||0)}
+function applySit(key,overwrite){
+ S.strSit=key;$('strsit').value=key;const sit=STR_SITS[key]||STR_SITS.custom;
+ if(overwrite){if(sit.y1!==null)S.cityRegY1=sit.y1;if(sit.og!==null)S.cityRegOngoing=sit.og}
+ const w=$('strwarn');if(sit.warn){w.textContent=sit.warn;w.classList.add('on')}else{w.textContent='';w.classList.remove('on')}
+ fillRegInputs();run();
 }
 function load(){S=Object.assign({},GLOBAL,PRESETS[cur].v);S.share=1;
+ if(S.licSetup===undefined)S.licSetup=LIC_SETUP;
+ if(S.aoaoStrFee===undefined)S.aoaoStrFee=0;
+ if(S.strSit===undefined)S.strSit='resort_new';
+ if(S.cityRegY1===undefined||S.cityRegOngoing===undefined){const sit=STR_SITS[S.strSit]||STR_SITS.resort_new;S.cityRegY1=sit.y1||0;S.cityRegOngoing=sit.og||0}
  document.querySelectorAll('#inputs input').forEach(i=>{const t=i.dataset.t,v=S[i.dataset.k];i.value=(t==='%')?+(v*100).toFixed(4):+(+v).toFixed(4)});
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===cur));$('shsel').value='1';
- $('presetnote').textContent=PRESETS[cur].note;run()}
+ $('presetnote').textContent=PRESETS[cur].note;
+ applySit(S.strSit,true);
+}
 function row(label,tag,val,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+label+(tag?'<span class="tag t-'+tag+'">'+tag+'</span>':'')+'</td><td'+(val<0?' class="neg"':'')+'>'+fmtv(val)+'</td></tr>'}
 let fmtv=v=>fmt(v);
 function run(){
@@ -145,17 +210,21 @@ function run(){
   ['Mortgage per month',fin==='ac'?'none':fmt(mo),fin==='ac'?'all cash':pc(fin==='conv'?S.rateConv:S.rateDscr,2)+', '+S.term+' yr'],['Annual cash flow',fmt(p.cf),fmt(p.cf/12)+' a month, before income tax'],['Cash invested',fmt(p.cash),'down + closing + setup'],['Cash on cash',pc(cocPre,2),'before income tax'],['Payback',payback?payback.toFixed(0)+' years':'no payback','years to earn back cash'],
   ['After tax annual net',fmt(p.at),fmt(p.at/12)+' a month'],['DSCR',p.dscr?p.dscr.toFixed(2):'n/a','NOI / loan payment']];
  $('snap').innerHTML=cells.map(c=>'<div><div class="k">'+c[0]+'</div><div class="v'+(c[1].startsWith('(')?' neg':'')+'">'+c[1]+'</div><div class="s">'+c[2]+'</div></div>').join('');
- $('snapnote').textContent='Cash on cash uses cash invested = down payment + closing costs + furnishing and setup (including STR registration and tax licenses). Management '+(mg*100)+'%, '+({ac:'all cash',conv:'financed A',dscr:'financed B (DSCR)'})[fin]+', GET and TAT '+(S.share?'charged to guests on top':'absorbed by owner')+'.';
+ fillRegInputs();
+ const y1fee=S.cityRegY1||0, ogfee=S.cityRegOngoing||0, aoao=S.aoaoStrFee||0;
+ $('snapnote').textContent='Cash on cash uses cash invested = down payment + closing costs + furnishing and setup (including year 1 City STR registration of '+fmt(y1fee)+' when required, plus GET and TAT licenses). The yearly net sheet uses the ongoing City fee of '+fmt(ogfee)+' plus any Building / AOAO STR fee ('+fmt(aoao)+'). Management '+(mg*100)+'%, '+({ac:'all cash',conv:'financed A',dscr:'financed B (DSCR)'})[fin]+', GET and TAT '+(S.share?'charged to guests on top':'absorbed by owner')+'.';
  let t='<tr><th>Line</th><th>Per year</th></tr>';
  t+='<tr class="sec"><td colspan=2>WHAT COMES IN</td></tr>'+row('Lodging revenue (nights x rate)',A,r.lodging)+row('Cleaning fees collected','ESTIMATE',r.cleanfees)+row('GROSS BOOKING REVENUE',A,r.gross,'tot');
  t+='<tr class="sec"><td colspan=2>HAWAII GET AND TAT</td></tr>'+row('GET and TAT collected from guests','LAW',r.getColl+r.tatColl)+row('GET paid to State ('+(S.get*100).toFixed(3)+'%)','LAW',r.getPaid)+row('State TAT paid ('+(S.tat*100).toFixed(2)+'%)','LAW',r.tatPaid)+row('Oahu TAT paid to City ('+(S.otat*100).toFixed(2)+'%)','LAW',r.otatPaid)+row('NET GET AND TAT COST TO YOU','',r.taxnet,'tot');
- t+='<tr class="sec"><td colspan=2>COSTS OF RUNNING IT</td></tr>'+row('Airbnb and VRBO fees',A,r.platform)+row('Guest refunds and adjustments','ESTIMATE',r.refunds)+row('Cleaning cost','ESTIMATE',r.cleancost)+row('Property management ('+(mg*100)+'%)','ESTIMATE',r.mgmt)+row('HOA association + maintenance',A,r.hoa)+row('Honolulu property tax (Transient Vacation class)','LAW',r.ptax)+row('Insurance','ESTIMATE',r.ins)+row('Electric','ESTIMATE',r.elec)+row('Water and sewer','ESTIMATE',r.water)+row('Internet and TV','ESTIMATE',r.net)+row('Supplies','ESTIMATE',r.supplies)+row('Repairs and maintenance','ESTIMATE',r.rm)+row('Capital reserve','ESTIMATE',r.capres)+row('Furnishing refresh','ESTIMATE',r.furn)+row('STR registration renewal','LAW',r.reg)+row('Accounting, GET and TAT filing','ESTIMATE',r.acct)+row('TOTAL COSTS','',r.costs,'tot');
+ t+='<tr class="sec"><td colspan=2>COSTS OF RUNNING IT</td></tr>'+row('Airbnb and VRBO fees',A,r.platform)+row('Guest refunds and adjustments','ESTIMATE',r.refunds)+row('Cleaning cost','ESTIMATE',r.cleancost)+row('Property management ('+(mg*100)+'%)','ESTIMATE',r.mgmt)+row('HOA association + maintenance',A,r.hoa)+row('Honolulu property tax (Transient Vacation class)','LAW',r.ptax)+row('Insurance','ESTIMATE',r.ins)+row('Electric','ESTIMATE',r.elec)+row('Water and sewer','ESTIMATE',r.water)+row('Internet and TV','ESTIMATE',r.net)+row('Supplies','ESTIMATE',r.supplies)+row('Repairs and maintenance','ESTIMATE',r.rm)+row('Capital reserve','ESTIMATE',r.capres)+row('Furnishing refresh','ESTIMATE',r.furn)+row('City STR registration (if required)','',r.cityReg)+row('Building / AOAO STR fee','',r.aoao)+row('Accounting, GET and TAT filing','ESTIMATE',r.acct)+row('TOTAL COSTS','',r.costs,'tot');
  t+='<tr class="sec"><td colspan=2>WHAT YOU KEEP</td></tr>'+row('NET OPERATING INCOME (NOI)','',r.noi,'key');
  if(fin!=='ac'){t+=row('Loan payment (principal + interest)','',-p.ds)+row('CASH FLOW AFTER LOAN, before income tax','',p.cf,'tot')}
  t+=row('Depreciation (building)','',p.dep)+(fin!=='ac'?row('Loan interest, year 1','',p.intr):'')+row('Taxable income','',p.taxable)+row('Estimated income tax (no benefit for a loss)','ESTIMATE',-p.tax)+row('ANNUAL NET after estimated income tax','',p.at,'key')+row('MONTHLY NET after estimated income tax','',p.at/12,'key');
  $('net').innerHTML=t;
+ const netnote=$('netnote');
+ if(netnote){netnote.textContent=(y1fee||ogfee?'Year 1 City STR registration of '+fmt(y1fee)+' is included in cash invested, not deducted again in the year 1 operating costs of the five year view. Ongoing years include '+fmt(ogfee)+' as an annual cost. ':'No City STR registration fee is included, based on the situation selected. ')+'The Building / AOAO line is a separate building charge (default $0), not the City fee. City FAQ: honolulu.gov/dpp/permitting/str/str-faq/'}
  // monthly
- const pv=S.platform+S.refunds+mg+S.rm+S.capres+S.furn+(1-S.share)*(S.get+S.tat+S.otat),cl=-r.cleancost/r.gross,fx=-(r.hoa+r.ptax+r.ins+r.elec+r.water+r.net+r.supplies+r.reg+r.acct);
+ const pv=S.platform+S.refunds+mg+S.rm+S.capres+S.furn+(1-S.share)*(S.get+S.tat+S.otat),cl=-r.cleancost/r.gross,fxBase=-(r.hoa+r.ptax+r.ins+r.elec+r.water+r.net+r.supplies+r.acct),fx=fxBase+ogfee+aoao,fxY1=fxBase+aoao;
  const mv=SHARE.map(s=>{const rev=r.gross*s;const noi=rev*(1-pv-cl)-fx/12;return {noi,cf:noi-p.ds/12}});
  const mx=Math.max(...mv.map(x=>Math.max(x.noi,x.cf,0)))*1.15||1,mn=Math.min(0,...mv.map(x=>Math.min(x.noi,x.cf)))*1.15,W=720,H=210,pl=44,pb=24,pt=12,bw=(W-pl-8)/12;
  const sy=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
@@ -182,7 +251,7 @@ function run(){
  const c=r.ac.cash;$('sav').innerHTML='<tr><th>Same all cash amount ('+fmt(c)+')</th><th>Per year</th></tr><tr><td>Savings at '+pc(S.hysa,2)+'</td><td>'+fmt(c*S.hysa)+'</td></tr><tr><td>6 month Treasury bill at '+pc(S.tbill,2)+'</td><td>'+fmt(c*S.tbill)+'</td></tr><tr><td>10 year note at '+pc(S.t10,2)+'</td><td>'+fmt(c*S.t10)+'</td></tr><tr class="key"><td>This home NOI, all cash, '+(mg*100)+'% management</td><td>'+fmt(r.noi)+'</td></tr>';
  // five year
  const rate=fin==='dscr'?S.rateDscr:S.rateConv;const loan=fin==='ac'?0:p.loan,ds=fin==='ac'?0:p.ds;const fl=[-p.cash];let tot=0;let rows='<tr><th>Year</th><th>NOI</th><th>Cash flow</th><th>Loan balance</th><th>Home value</th></tr>';
- for(let y=1;y<=5;y++){const rev=r.gross*Math.pow(1+S.gRev,y-1),fxy=fx*Math.pow(1+S.gExp,y-1),noi=rev*(1-pvv-cl)-fxy,cf=noi-ds,bal=fin==='ac'?0:balAfter(rate,S.term,loan,y),val=S.price*Math.pow(1+S.app,y);tot+=cf;fl.push(cf);
+ for(let y=1;y<=5;y++){const rev=r.gross*Math.pow(1+S.gRev,y-1),fxy=(y===1?fxY1:fx)*Math.pow(1+S.gExp,y-1),noi=rev*(1-pvv-cl)-fxy,cf=noi-ds,bal=fin==='ac'?0:balAfter(rate,S.term,loan,y),val=S.price*Math.pow(1+S.app,y);tot+=cf;fl.push(cf);
   rows+='<tr><td>'+y+'</td><td>'+fmt(noi)+'</td><td'+(cf<0?' class="neg"':'')+'>'+fmt(cf)+'</td><td>'+fmt(bal)+'</td><td>'+fmt(val)+'</td></tr>';
   if(y===5){const eq=val*(1-S.sell)-bal;fl[5]+=eq;rows+='<tr class="tot"><td>Cash back from selling in year 5</td><td></td><td></td><td></td><td>'+fmt(eq)+'</td></tr><tr class="key"><td>Total gain or loss over 5 years</td><td></td><td></td><td></td><td'+((tot+eq-p.cash)<0?' class="neg"':'')+'>'+fmt(tot+eq-p.cash)+'</td></tr><tr class="key"><td>Estimated yearly return (IRR)</td><td></td><td></td><td></td><td>'+pc(irr(fl),1)+'</td></tr>'}}
  $('five').innerHTML=rows;
