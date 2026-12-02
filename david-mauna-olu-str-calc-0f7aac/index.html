@@ -95,7 +95,7 @@ footer{max-width:900px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font
   <div><label>GET and TAT<select id="shsel"><option value="1" selected>Guests pay on top</option><option value="0">I absorb them</option></select></label></div>
  </div></div>
  <div class="card"><h4>YOUR NUMBERS AT A GLANCE</h4><div class="snap" id="snap"></div><div class="note" id="snapnote"></div></div>
- <div class="card"><h4>THE NET SHEET, LINE BY LINE (PER YEAR)</h4><table id="net"></table><div class="note">ACTUAL = from a source document. ESTIMATE = our assumption. LAW = a published tax rate (GET, TAT, or property tax). City STR registration (if required) is shown only when the situation calls for it, and the amount is always editable. ( ) = money going out. Cash on cash = yearly cash flow / (down payment + closing costs + furnishing and setup, including year 1 City STR registration when it applies).</div><div class="note" id="netnote"></div></div>
+ <div class="card"><h4>THE NET SHEET, LINE BY LINE (PER YEAR)</h4><table id="net"></table><div class="note">ACTUAL = from a source document. ESTIMATE = our assumption. LAW = a published tax rate (GET, TAT, or property tax). City STR registration (if required) is shown only when the situation calls for it, and the amount is always editable. A minus sign means money going out. Cash on cash = yearly cash flow / (down payment + closing costs + furnishing and setup, including year 1 City STR registration when it applies).</div><div class="note" id="netnote"></div></div>
  <div class="card"><h4>MONTH BY MONTH CASH FLOW</h4><div id="chart"></div><table id="mtab" style="margin-top:6px"></table><div class="note" id="mnote"></div></div>
  <div class="card"><h4>BEST, EXPECTED, CONSERVATIVE</h4><table id="scen"></table></div>
  <div class="card"><h4>WHAT IT TAKES TO REACH 6% OR 8% CASH ON CASH (ALL CASH, SAME MANAGEMENT)</h4><table id="targ"></table><div class="note">Each line changes one thing and holds the rest. Price that works is arithmetic, not a valuation.</div></div>
@@ -138,8 +138,8 @@ const FIELDS=[
 ];
 let cur='40', S={};
 const $=id=>document.getElementById(id);
-const fmt=(v,d=0)=>{const s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return v<-0.5*Math.pow(10,-d)?'($'+s+')':'$'+s};
-const pc=(v,d=1)=>{const s=(Math.abs(v)*100).toFixed(d)+'%';return v<0?'('+s+')':s};
+const fmt=(v,d=0)=>{const s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return v<-0.5*Math.pow(10,-d)?'-$'+s:'$'+s};
+const pc=(v,d=1)=>{const s=(Math.abs(v)*100).toFixed(d)+'%';return v<0?'-'+s:s};
 function pmtA(rate,n,pv){const r=rate/12,N=n*12;return pv*r/(1-Math.pow(1+r,-N))*12}
 function balAfter(rate,n,pv,y){const r=rate/12,N=n*12,m=pv*r/(1-Math.pow(1+r,-N)),k=y*12;return pv*Math.pow(1+r,k)-m*(Math.pow(1+r,k)-1)/r}
 function ptax(av,s){return s.tv1*Math.min(av,800000)/1000+s.tv2*Math.max(av-800000,0)/1000}
@@ -209,10 +209,10 @@ function run(){
  const cells=[['Nightly rate (all in)',fmt(r.gross/r.nights),'incl. cleaning fee, before tax'],['Occupancy',pc(r.occ),Math.round(r.nights)+' nights'],['Gross revenue',fmt(r.gross),'per year'],['NOI',fmt(r.noi),fmt(r.noi/12)+' a month'],['Cap rate',pc(r.cap,2),'NOI / price'],
   ['Mortgage per month',fin==='ac'?'none':fmt(mo),fin==='ac'?'all cash':pc(fin==='conv'?S.rateConv:S.rateDscr,2)+', '+S.term+' yr'],['Annual cash flow',fmt(p.cf),fmt(p.cf/12)+' a month, before income tax'],['Cash invested',fmt(p.cash),'down + closing + setup'],['Cash on cash',pc(cocPre,2),'before income tax'],['Payback',payback?payback.toFixed(0)+' years':'no payback','years to earn back cash'],
   ['After tax annual net',fmt(p.at),fmt(p.at/12)+' a month'],['DSCR',p.dscr?p.dscr.toFixed(2):'n/a','NOI / loan payment']];
- $('snap').innerHTML=cells.map(c=>'<div><div class="k">'+c[0]+'</div><div class="v'+(c[1].startsWith('(')?' neg':'')+'">'+c[1]+'</div><div class="s">'+c[2]+'</div></div>').join('');
+ $('snap').innerHTML=cells.map(c=>'<div><div class="k">'+c[0]+'</div><div class="v'+(c[1].startsWith('-')?' neg':'')+'">'+c[1]+'</div><div class="s">'+c[2]+'</div></div>').join('');
  fillRegInputs();
  const y1fee=S.cityRegY1||0, ogfee=S.cityRegOngoing||0, aoao=S.aoaoStrFee||0;
- $('snapnote').textContent='Cash on cash uses cash invested = down payment + closing costs + furnishing and setup (including year 1 City STR registration of '+fmt(y1fee)+' when required, plus GET and TAT licenses). The yearly net sheet uses the ongoing City fee of '+fmt(ogfee)+' plus any Building / AOAO STR fee ('+fmt(aoao)+'). Management '+(mg*100)+'%, '+({ac:'all cash',conv:'financed A',dscr:'financed B (DSCR)'})[fin]+', GET and TAT '+(S.share?'charged to guests on top':'absorbed by owner')+'.';
+ $('snapnote').textContent='Cash on cash uses cash invested = down payment + closing costs + furnishing and setup (including year 1 City STR registration of '+fmt(y1fee)+' when required, plus GET and TAT licenses). The yearly net sheet uses the ongoing City fee of '+fmt(ogfee)+' plus any Building / AOAO STR fee of '+fmt(aoao). Management '+(mg*100)+'%, '+({ac:'all cash',conv:'financed A',dscr:'financed B (DSCR)'})[fin]+', GET and TAT '+(S.share?'charged to guests on top':'absorbed by owner')+'.';
  let t='<tr><th>Line</th><th>Per year</th></tr>';
  t+='<tr class="sec"><td colspan=2>WHAT COMES IN</td></tr>'+row('Lodging revenue (nights x rate)',A,r.lodging)+row('Cleaning fees collected','ESTIMATE',r.cleanfees)+row('GROSS BOOKING REVENUE',A,r.gross,'tot');
  t+='<tr class="sec"><td colspan=2>HAWAII GET AND TAT</td></tr>'+row('GET and TAT collected from guests','LAW',r.getColl+r.tatColl)+row('GET paid to State ('+(S.get*100).toFixed(3)+'%)','LAW',r.getPaid)+row('State TAT paid ('+(S.tat*100).toFixed(2)+'%)','LAW',r.tatPaid)+row('Oahu TAT paid to City ('+(S.otat*100).toFixed(2)+'%)','LAW',r.otatPaid)+row('NET GET AND TAT COST TO YOU','',r.taxnet,'tot');
@@ -248,7 +248,7 @@ function run(){
   tg+='<tr><td>'+(tt*100)+'% cash on cash</td><td>'+fmt(allin)+'</td><td>'+(oc>1?'over 100%':pc(oc))+'</td><td>'+fmt(price)+'</td></tr>'});
  $('targ').innerHTML=tg;
  // savings
- const c=r.ac.cash;$('sav').innerHTML='<tr><th>Same all cash amount ('+fmt(c)+')</th><th>Per year</th></tr><tr><td>Savings at '+pc(S.hysa,2)+'</td><td>'+fmt(c*S.hysa)+'</td></tr><tr><td>6 month Treasury bill at '+pc(S.tbill,2)+'</td><td>'+fmt(c*S.tbill)+'</td></tr><tr><td>10 year note at '+pc(S.t10,2)+'</td><td>'+fmt(c*S.t10)+'</td></tr><tr class="key"><td>This home NOI, all cash, '+(mg*100)+'% management</td><td>'+fmt(r.noi)+'</td></tr>';
+ const c=r.ac.cash;$('sav').innerHTML='<tr><th>Same all cash amount, '+fmt(c)+'</th><th>Per year</th></tr><tr><td>Savings at '+pc(S.hysa,2)+'</td><td>'+fmt(c*S.hysa)+'</td></tr><tr><td>6 month Treasury bill at '+pc(S.tbill,2)+'</td><td>'+fmt(c*S.tbill)+'</td></tr><tr><td>10 year note at '+pc(S.t10,2)+'</td><td>'+fmt(c*S.t10)+'</td></tr><tr class="key"><td>This home NOI, all cash, '+(mg*100)+'% management</td><td>'+fmt(r.noi)+'</td></tr>';
  // five year
  const rate=fin==='dscr'?S.rateDscr:S.rateConv;const loan=fin==='ac'?0:p.loan,ds=fin==='ac'?0:p.ds;const fl=[-p.cash];let tot=0;let rows='<tr><th>Year</th><th>NOI</th><th>Cash flow</th><th>Loan balance</th><th>Home value</th></tr>';
  for(let y=1;y<=5;y++){const rev=r.gross*Math.pow(1+S.gRev,y-1),fxy=(y===1?fxY1:fx)*Math.pow(1+S.gExp,y-1),noi=rev*(1-pvv-cl)-fxy,cf=noi-ds,bal=fin==='ac'?0:balAfter(rate,S.term,loan,y),val=S.price*Math.pow(1+S.app,y);tot+=cf;fl.push(cf);
