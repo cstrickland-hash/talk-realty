@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Oahu short term rental calculator · Christopher Strickland · Talk Realty</title>
+<link rel="canonical" href="https://cstrickland-hash.github.io/talk-realty/oahu-str-calculator-43e328/"><meta name="description" content="A simple calculator for the income and costs of an Oahu short term rental, with every number editable and the rules called out.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Talk Realty"><meta property="og:url" content="https://cstrickland-hash.github.io/talk-realty/oahu-str-calculator-43e328/">
+<meta property="og:title" content="Oahu short term rental calculator · Christopher Strickland · Talk Realty"><meta property="og:description" content="A simple calculator for the income and costs of an Oahu short term rental, with every number editable and the rules called out."><meta property="og:image" content="https://cstrickland-hash.github.io/talk-realty/oahu-str-calculator-43e328/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Allura&family=Arimo:wght@400;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#3a3330;--body:#6e625a;--brown:#7d6a5d;--taupe:#a08c7d;--line:#d8cec3;--sand:#e9e1d7;--cream:#f7f3ee;--neg:#8a3b2a;--serif:"Cormorant Garamond",Georgia,serif;--script:Allura,cursive;--sans:Arimo,Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--body);font-family:var(--sans);font-size:13pt;line-height:1.7}
+a{color:var(--brown)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1366px;margin:0 auto;padding:18px clamp(20px,5.5vw,75px)}
+.top .loc{flex:1;font-size:12px;letter-spacing:.167em;text-transform:uppercase;color:var(--taupe)}
+.logo{flex:0 0 auto;text-align:center;line-height:1.1;text-decoration:none}
+.logo b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(24px,3vw,34px);letter-spacing:.28em;color:var(--ink);text-transform:uppercase;padding-left:.28em}
+.logo span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-top:5px}
+.top .call{flex:1;text-align:right}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;border:1px solid var(--taupe);background:var(--taupe);color:#fff;font:400 13px var(--sans);letter-spacing:.167em;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:center;transition:background .2s,color .2s}
+.pill:hover{background:var(--brown);border-color:var(--brown)}
+.pill.line{background:transparent;color:var(--brown)}.pill.line:hover{background:var(--taupe);color:#fff}
+.pill.small{min-height:40px;padding:0 20px;font-size:12px}
+nav.nav{max-width:1366px;margin:0 auto;padding:0 clamp(20px,5.5vw,75px) 14px;display:flex;justify-content:center;gap:clamp(18px,3vw,40px);font-size:12px;letter-spacing:.167em;text-transform:uppercase;flex-wrap:wrap}
+nav.nav a{color:var(--brown);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}nav.nav a:hover{border-color:var(--taupe)}
+.hero{position:relative;margin:0 clamp(0px,2vw,27px);min-height:clamp(360px,58vh,520px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:#5e5048 url(hero.jpg) center/cover no-repeat;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:rgba(94,80,72,.52)}
+.hero .in{position:relative;padding:48px 22px;max-width:980px}
+.hero h1{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(32px,5.6vw,66px);line-height:1.08;margin:0}
+.hero .sc{font-family:var(--script);font-size:clamp(38px,6.4vw,76px);line-height:1;margin:6px 0 14px;color:#fff;font-weight:400}
+.hero p{margin:0 auto 26px;font-size:clamp(16px,1.45vw,20px);max-width:640px;color:#fff}
+.heroacts{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.hero .pill{border-color:#fff;background:transparent;color:#fff}.hero .pill:hover{background:#fff;color:var(--brown)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;max-width:960px;margin:0 auto;padding:40px 24px 8px;text-align:center}
+.stats div{min-width:0}.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,44px);line-height:1;color:var(--ink)}
+.stats span{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+@media(max-width:700px){.top{gap:8px;padding:14px 16px}.top .loc{display:none}.top .call{flex:0 0 auto}.top .call .pill{padding:8px 12px;font-size:12px;letter-spacing:.04em}.logo b{letter-spacing:.12em;padding-left:.12em;font-size:20px}.logo span{letter-spacing:.02em;font-size:8px;white-space:nowrap}.top .call .pill{padding:7px 10px;font-size:11px}}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5.5vw,75px)}
+h2.sec{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);font-size:clamp(28px,3.4vw,44px);line-height:1.15;margin:0 0 8px;text-align:center}
+.sec-sub{text-align:center;max-width:680px;margin:0 auto 28px}
+.band{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:46px 0 40px;margin-top:40px}
+.plain{padding:46px 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:26px 26px 22px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.4vw,30px);line-height:1.15;color:var(--ink);margin:0 0 4px}
+.card .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);margin:0 0 12px;display:block}
+.card ul{margin:10px 0 0;padding-left:20px}.card li{margin:0 0 8px}
+.card p{margin:8px 0 0}
+.src{font-size:11pt;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+table.t th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--cream)}
+table.t td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:last-child td{border-bottom:none}
+.tscroll{overflow-x:auto}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps div{text-align:center;padding:0 6px}.steps b{display:block;font-family:var(--script);font-size:46px;line-height:1;color:var(--taupe);font-weight:400}
+.steps p{margin:6px 0 0}
+.cta{background:var(--taupe);color:#fff;text-align:center;padding:52px 22px;margin-top:46px}
+.cta h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(28px,3.4vw,42px);margin:0 0 8px;color:#fff}
+.cta p{max-width:620px;margin:0 auto 22px;color:#fff}
+.cta .pill{background:#fff;color:var(--brown);border-color:#fff}.cta .pill.line{background:transparent;color:#fff}.cta .pill:hover{background:var(--cream)}
+.cta .heroacts{gap:12px}
+.note{font-size:11pt;max-width:880px;margin:22px auto 0;text-align:center}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px;margin:0 0 22px}
+@media(max-width:700px){.inputs{grid-template-columns:1fr}}
+.inputs label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);display:block;margin-bottom:6px}
+.inputs input,.inputs select{width:100%;padding:12px 10px;border:1px solid var(--line);border-radius:4px;background:var(--cream);font:inherit;font-size:16px;color:var(--ink)}
+.inputs small{display:block;font-size:10.5pt;color:var(--body);margin-top:4px;line-height:1.4}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 22px}
+.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.three{grid-template-columns:1fr}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px 12px;text-align:center;min-width:0}
+.tile b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.8vw,38px);line-height:1.05;color:var(--ink);white-space:nowrap}
+.tile span{display:block;margin-top:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}
+.tile i{display:block;font-style:normal;font-size:10.5pt;margin-top:6px;color:var(--body)}
+.neg{color:var(--neg)!important}
+.qa{max-width:880px;margin:0 auto}
+.qa div{border-bottom:1px solid var(--line);padding:16px 0}.qa div:last-child{border-bottom:none}
+.qa b{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink);display:block;margin-bottom:4px}
+footer{max-width:1100px;margin:0 auto;padding:34px clamp(20px,5.5vw,75px) 48px;text-align:center;font-size:10.5pt;line-height:1.6;color:var(--body)}
+footer .fl{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+</style></head><body>
+<div class="top"><div class="loc">Oahu, Hawaii</div>
+<a class="logo" href="#top"><b>Talk Realty</b><span>Christopher Strickland · REALTOR® RS-87713</span></a>
+<div class="call"><a class="pill small" href="tel:+18083204509">Call (808) 320-4509</a></div></div>
+<nav class="nav"><a href="#tool">Calculator</a><a href="#read">How to read it</a><a href="#talk">Contact</a></nav>
+<section class="hero" id="top"><div class="in"><h1>Short term rental</h1><div class="sc">calculator for Oahu</div><p>Put real numbers into an Oahu short term rental: income, taxes, fees and the mortgage, so you see what is left.</p><div class="heroacts"><a class="pill" href="#tool">Run the numbers</a><a class="pill line" href="#talk">Ask Christopher</a></div></div></section>
+<div class="plain" id="tool"><div class="wrap"><h2 class="sec">Run the numbers</h2><p class="sec-sub">Every number below is an example. Replace it with your own, or with what a seller can document. A lower occupancy shows a more careful picture.</p><div class="inputs">
+<div><label for="adr">Average nightly rate ($)</label><input id="adr" type="number" value="350"></div>
+<div><label for="occ">Occupancy (% of nights booked)</label><input id="occ" type="number" value="65"></div>
+<div><label for="stay">Average stay (nights)</label><input id="stay" type="number" step="0.5" value="4"></div>
+<div><label for="clean">Cleaning cost per stay ($)</label><input id="clean" type="number" value="150"><small>What you pay the cleaner. Guest fees can offset it.</small></div>
+<div><label for="plat">Platform and card fees (% of rent)</label><input id="plat" type="number" step="0.5" value="3"></div>
+<div><label for="mgmt">Management (% of rent)</label><input id="mgmt" type="number" step="1" value="0"><small>Use 0 if you self manage. Many managers charge 15 to 25%.</small></div>
+<div><label for="tax">Taxes to set aside (% of rent)</label><input id="tax" type="number" step="0.25" value="18"><small>General excise tax plus transient accommodations taxes. Confirm current rates with the Hawaii Department of Taxation.</small></div>
+<div><label for="sup">Supplies, linens and repairs ($ a month)</label><input id="sup" type="number" value="300"></div>
+<div><label for="util">Utilities, internet, software ($ a month)</label><input id="util" type="number" value="400"></div>
+<div><label for="hoa">HOA, property tax and insurance ($ a month)</label><input id="hoa" type="number" value="1200"></div>
+<div><label for="mort">Mortgage payment, principal and interest ($ a month)</label><input id="mort" type="number" value="3600"></div>
+<div><label>&nbsp;</label><small>Furnishing costs and income tax are not included.</small></div>
+</div><div class="tiles"><div class="tile"><b id="k1">-</b><span>Rental income</span><i id="k1s"></i></div><div class="tile"><b id="k2">-</b><span>Operating costs</span><i id="k2s"></i></div><div class="tile"><b id="k3">-</b><span>Before the mortgage</span><i id="k3s"></i></div><div class="tile"><b id="k4">-</b><span>After the mortgage</span><i id="k4s"></i></div></div>
+<div class="tscroll"><table class="t" id="brk"></table></div>
+<p class="note" id="snote"></p></div></div><div class="band" id="read"><div class="wrap"><h2 class="sec">How to read it</h2><p class="sec-sub">What matters before you rely on any projection.</p><div class="grid2"><div class="card"><h3>Use documented numbers</h3><span class="tag">Not a pitch</span><p>For a home that is already operating, ask for platform statements showing booked nights and payouts. A projection is only as good as the inputs.</p></div><div class="card"><h3>Seasonality</h3><span class="tag">Averages hide it</span><p>Oahu has busy and quiet months. A year of monthly figures tells you more than one average rate.</p></div><div class="card"><h3>Rules come first</h3><span class="tag">Confirm before you count it</span><p>Short term rental rules on Oahu are strict and vary by zoning, permit status and association rules. Confirm what a specific property is allowed to do before you rely on any income number.</p></div><div class="card"><h3>A minus sign</h3><span class="tag">Means a monthly gap</span><p>If a tile shows a minus sign, the example costs are higher than the income. Try a lower price, a larger down payment or a different rate to see what it would take.</p></div></div><p class="note">For real sold and operating examples, see the <a href="https://cstrickland-hash.github.io/talk-realty/oahu-str-returns-915cb9/">Oahu STR returns page</a> and the <a href="https://cstrickland-hash.github.io/talk-realty/oahu-income-properties-16f2a0/">income properties list</a>.</p></div></div>
+<section class="cta" id="talk"><h2>Looking at an income property?</h2><p>Send me the listing and I will pull what is documented, and help you run it with careful numbers.</p><div class="heroacts"><a class="pill" href="sms:+18083204509?body=STR">Text STR</a><a class="pill line" href="mailto:cstrickland@pineapplehi.com?subject=STR">Email me</a><a class="pill line" href="tel:+18083204509">Call (808) 320-4509</a></div></section>
+<footer><div class="fl">Talk Realty</div>Christopher Strickland · REALTOR® RS-87713 · Talk Realty · (808) 320-4509 · cstrickland@pineapplehi.com<br>Educational example only, using editable inputs. Not a forecast, and not tax, legal or investment advice. Short term rental rules vary by property.<br>Christopher is a real estate agent, not a lender, tax advisor or attorney. Nothing here is a loan offer, a promise of approval, or tax or legal advice. Equal Housing Opportunity.<br>Hero photo: Don Ramey Logan, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Ala_Moana_Beach_Park_Photo_Don_Ramey_Logan.jpg">Wikimedia Commons</a>.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)?v:0};
+const fmt=n=>{const r=Math.round(n);return (r<0?'-':'')+'$'+Math.abs(r).toLocaleString('en-US')};
+const fmt2=n=>{const r=Math.round(n*100)/100;return (r<0?'-':'')+'$'+Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+const pct=(n,d=2)=>(n<0?'-':'')+Math.abs(n).toFixed(d)+'%';
+function pay(P,rate,years){const n=Math.round(years*12);if(P<=0||n<=0)return 0;const i=rate/100/12;if(i<=0)return P/n;return P*i/(1-Math.pow(1+i,-n))}
+function setT(id,v,neg){const e=$(id);e.textContent=v;e.classList.toggle('neg',!!neg)}
+document.querySelectorAll('.inputs input,.inputs select').forEach(e=>e.addEventListener('input',()=>window.calc&&calc()));
+
+function calc(){
+ const adr=num('adr'),occ=num('occ')/100,stay=Math.max(1,num('stay')||1);
+ const nights=365*occ,stays=nights/stay,rent=nights*adr;
+ const plat=rent*num('plat')/100,mgmt=rent*num('mgmt')/100,tax=rent*num('tax')/100;
+ const clean=stays*num('clean'),sup=num('sup')*12,util=num('util')*12,hoa=num('hoa')*12;
+ const opx=plat+mgmt+tax+clean+sup+util+hoa,noi=rent-opx,mort=num('mort')*12,cf=noi-mort;
+ setT('k1',fmt(rent));setT('k2',fmt(opx));setT('k3',fmt(noi),noi<0);setT('k4',fmt(cf),cf<0);
+ $('k1s').textContent=Math.round(nights)+' nights a year';$('k2s').textContent='includes taxes and fees';
+ $('k3s').textContent=fmt(noi/12)+' a month';$('k4s').textContent=fmt(cf/12)+' a month';
+ let h='<tr><th>Per year</th><th>Amount</th></tr>';
+ const rows=[['Rental income, '+Math.round(nights)+' nights at '+fmt(adr),rent,0],['Platform and card fees',-plat,1],['Management',-mgmt,1],['Taxes set aside',-tax,1],['Cleaning, '+Math.round(stays)+' stays',-clean,1],['Supplies, linens and repairs',-sup,1],['Utilities, internet, software',-util,1],['HOA, property tax and insurance',-hoa,1]];
+ rows.forEach(r=>{h+='<tr><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td></tr>'});
+ h+='<tr><td><b>Before the mortgage</b></td><td><b>'+fmt(noi)+'</b></td></tr><tr><td>Mortgage, principal and interest</td><td>'+fmt(-mort)+'</td></tr><tr><td><b>After the mortgage</b></td><td><b>'+fmt(cf)+'</b></td></tr>';
+ $('brk').innerHTML=h;
+ $('snote').textContent='Illustration only. Not a forecast, and not tax, legal or investment advice. Confirm a property\u2019s permitted use, taxes and association rules before relying on income.';
+}
+calc();
+</script></body></html>
