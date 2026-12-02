@@ -6,7 +6,7 @@
 <style>
 :root{--ink:#3a3330;--body:#6e625a;--brown:#7d6a5d;--taupe:#a08c7d;--line:#d8cec3;--sand:#e9e1d7;--cream:#f7f3ee;--shade:#5e5048;--serif:"Cormorant Garamond",Georgia,serif;--script:Allura,cursive;--sans:Arimo,Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.7}
+html,body{overflow-x:hidden;overflow-y:auto;overscroll-behavior:auto}body{margin:0;background:#fff;color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.7}
 a{color:var(--brown)}
 .eb{letter-spacing:.167em;text-transform:uppercase;font-size:12px;color:var(--taupe)}
 /* top bar */
@@ -43,7 +43,7 @@ h2.sec{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-
 .filters select{width:100%;padding:12px 10px;border:1px solid var(--line);border-radius:4px;background:var(--cream);font:inherit;font-size:15px;color:var(--ink)}
 .filters select:disabled{opacity:.5}
 .count{font-size:13px;letter-spacing:.167em;text-transform:uppercase;color:var(--brown);margin:0 0 18px;text-align:center}
-.list{display:flex;flex-direction:column;gap:30px}
+.list,#grid{display:flex;flex-direction:column;gap:30px;overflow:visible;max-height:none;overscroll-behavior:auto}
 .card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .ph{position:relative;aspect-ratio:16/10;background:var(--sand) center/cover no-repeat}
 .badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--brown);border-radius:999px;padding:5px 14px;font-size:11px;letter-spacing:.167em;text-transform:uppercase}
@@ -267,7 +267,7 @@ function filtered(){
 }
 let map,cluster,markers={};
 function initMap(){
-  map=L.map("map",{zoomControl:true,scrollWheelZoom:true}).setView([21.4,-157.95],10);
+  map=L.map("map",{zoomControl:true,scrollWheelZoom:false,tap:true}).setView([21.4,-157.95],10);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
   cluster=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:42}); map.addLayer(cluster);
   const el=map.getContainer();
