@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Short term rental calculator · Prepared for David · Talk Realty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F8F5EF;--ink:#1C1916;--muted:#5E584F;--gold:#9A7340;--line:#E6DCCE;--card:#e3d9c6;--navy:#1F2A44;--sage:#6F8F72;--clay:#8C5A3C;--sand:#F3E7D6;--leaf:#E4ECDD;--neg:#8a3b2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font-family:"Inter Tight",-apple-system,Segoe UI,sans-serif;font-size:14px;line-height:1.5}
+header{padding:26px 20px 22px;text-align:center;border-bottom:1px solid var(--line);background:#fff}
+.brand{font-family:Cinzel,serif;letter-spacing:.32em;font-size:11px;color:var(--gold)}
+.kicker{font-family:Cinzel,serif;letter-spacing:.24em;font-size:10.5px;color:var(--gold);margin-top:14px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(26px,5vw,38px);line-height:1.1;margin:8px auto 8px;max-width:760px}
+.lede{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;color:#3A342C;max-width:680px;margin:0 auto}
+.rule{width:60px;height:1px;background:var(--gold);margin:14px auto}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--card);border-top:3px solid var(--gold);padding:14px 16px;margin-bottom:14px}
+.card h3{font-family:"Playfair Display",serif;font-weight:500;font-size:17px;margin-bottom:6px}
+.card h4{font-family:Cinzel,serif;font-size:10px;letter-spacing:.2em;color:var(--gold);margin:0 0 8px;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--card);background:#fff;padding:9px 14px;font:600 13px "Inter Tight";cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.f{display:grid;grid-template-columns:1fr 112px;gap:6px 8px;align-items:center;margin-bottom:5px}
+.f label{font-size:12.5px;color:#2c2721;line-height:1.25}
+.f label small{display:block;color:var(--muted);font-size:10.5px}
+.f input,.f select{width:100%;padding:6px 7px;border:1px solid #d9c9a8;background:#FFF8E1;font:500 13px "Inter Tight";text-align:right}
+.f select{text-align:left}
+.grp{font-family:Cinzel,serif;font-size:10px;letter-spacing:.18em;color:var(--gold);margin:12px 0 6px;border-top:1px solid var(--line);padding-top:9px}
+.grp:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--card)}
+.snap>div{padding:10px 10px 8px;border-right:1px solid #efe7d9;border-bottom:1px solid #efe7d9;background:#fff}
+.snap .k{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.snap .v{font-family:"Playfair Display",serif;font-size:22px;margin-top:2px;white-space:nowrap}
+.snap .s{font-size:10.5px;color:var(--muted)}
+.neg{color:var(--neg)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:4px 6px;font-size:12.5px;border-bottom:1px solid #efe7d9;text-align:right;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+th{background:var(--navy);color:#fff;font-family:Cinzel,serif;font-size:10px;letter-spacing:.1em;padding:6px}
+tr.sec td{background:var(--sand);font-family:Cinzel,serif;font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:700;text-align:left}
+tr.tot td{background:var(--leaf);font-weight:700}tr.key td{background:#F1E6D2;font-weight:700}
+.tag{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:6px}
+.t-ACTUAL{background:#DCE9D5;color:#2E5A33}.t-ESTIMATE{background:#F7E4C6;color:#7A4E10}.t-LAW{background:#D6E4F0;color:#1F4E79}
+.note{font-size:11.5px;color:var(--muted);margin-top:6px}
+.btn{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:6px 12px;font:600 12px "Inter Tight";cursor:pointer}
+.sticky{position:sticky;top:0;z-index:2}
+footer{max-width:900px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:12px;text-align:center}
+</style></head><body>
+<header><div class="brand">TALK REALTY  ·  HONOLULU</div><div class="kicker">SHORT TERM RENTAL INVESTOR CALCULATOR</div>
+<h1>Change any number and watch where the money goes</h1><div class="rule"></div>
+<div class="lede">Prepared for David Marchman by Christopher Strickland. Pick a home, then edit the yellow boxes: nightly rate, occupancy, loan, and every expense line. GET, TAT, platform fees, cleaning, property tax, insurance, repairs and income tax are all counted.</div></header>
+<div class="wrap">
+<aside>
+ <div class="card"><h4>PICK A HOME</h4><div class="tabs" id="tabs"></div><button class="btn" id="reset">Reset to starting numbers</button><div class="note" id="presetnote"></div></div>
+ <div class="card" id="inputs"></div>
+</aside>
+<main>
+ <div class="card sticky" style="margin-bottom:14px"><div class="f" style="grid-template-columns:1fr 1fr 1fr;gap:10px">
+  <div><label>Management<select id="mgsel"><option value="0">Self managed (0%)</option><option value="0.2" selected>Manager (20%)</option><option value="0.275">Full service (27.5%)</option></select></label></div>
+  <div><label>How you buy<select id="finsel"><option value="ac">All cash</option><option value="conv" selected>Financed A: conventional</option><option value="dscr">Financed B: DSCR loan</option></select></label></div>
+  <div><label>GET and TAT<select id="shsel"><option value="1" selected>Guests pay on top</option><option value="0">I absorb them</option></select></label></div>
+ </div></div>
+ <div class="card"><h4>YOUR NUMBERS AT A GLANCE</h4><div class="snap" id="snap"></div><div class="note" id="snapnote"></div></div>
+ <div class="card"><h4>THE NET SHEET, LINE BY LINE (PER YEAR)</h4><table id="net"></table><div class="note">ACTUAL = from a source document. ESTIMATE = our assumption. LAW = a published tax or fee rate. ( ) = money going out. Cash on cash = yearly cash flow / (down payment + closing costs + furnishing and setup).</div></div>
+ <div class="card"><h4>MONTH BY MONTH CASH FLOW</h4><div id="chart"></div><table id="mtab" style="margin-top:6px"></table><div class="note" id="mnote"></div></div>
+ <div class="card"><h4>BEST, EXPECTED, CONSERVATIVE</h4><table id="scen"></table></div>
+ <div class="card"><h4>WHAT IT TAKES TO REACH 6% OR 8% CASH ON CASH (ALL CASH, SAME MANAGEMENT)</h4><table id="targ"></table><div class="note">Each line changes one thing and holds the rest. Price that works is arithmetic, not a valuation.</div></div>
+ <div class="card"><h4>VERSUS SAVINGS OR TREASURIES (SAME ALL CASH AMOUNT)</h4><table id="sav"></table><div class="note">Rates as of Dec 1 2026: best no minimum savings 4.40% APY (WSJ Buyside Nov 25 2026; FDIC national average 0.39%), 6 month T-bill 4.552%, 10 year note 5.056% (CNBC, Morningstar). Edit them in the left panel. Interest is taxable; the home also offers appreciation and personal use.</div></div>
+ <div class="card"><h4>FIVE YEAR PICTURE</h4><table id="five"></table><div class="note">Illustration with your appreciation, growth and selling cost inputs. Before income tax and before tax on a sale. Not a forecast.</div></div>
+</main></div>
+<footer>Estimates only. Not tax or legal advice. Not a promise of returns. Confirm every tax item with a CPA and every loan item with a lender. Tax rates: Hawaii DOTAX (TAT 11% from Jan 1 2026, GET pass on up to 4.712%), Honolulu Oahu TAT 3%, Honolulu Resolution 26-62 (property tax FY 2026 to 27), DPP STR registration fees. Christopher Strickland · Talk Realty · RS-87713 · (808) 320-4509 · cstrickland@pineapplehi.com</footer>
+<script>
+const PRESETS={"40": {"name": "84-816 Maiola St #40", "actual": true, "note": "Income, nights, fees and HOA come from the seller's Airbnb and VRBO reports (ACTUAL). Insurance, utilities, cleaning, repairs and other costs are ESTIMATES.", "v": {"price": 1399000, "assessed": 1538000, "bldShare": 0.3739921976592978, "occ": 0.726027397260274, "adr": 404.49121, "stay": 4.1, "cleanFee": 200, "cleanCost": 200, "platform": 0.0469, "refunds": 0.015, "hoaMo": 556, "insurance": 3500, "elecMo": 300, "waterMo": 120, "netMo": 90, "supplies": 1800, "rm": 0.03, "capres": 0.02, "furn": 0.02, "acct": 1200, "setup": 0}}, "84": {"name": "84-84 Maiola Pl", "actual": false, "note": "No income reports yet for this home, so income is an ESTIMATE (area average). HOA is borrowed from #40. The home is subject to a rental lease at sale.", "v": {"price": 1485000, "assessed": 1607000, "bldShare": 0.38095830740510267, "occ": 0.726027397260274, "adr": 351.740267, "stay": 4.1, "cleanFee": 200, "cleanCost": 200, "platform": 0.0469, "refunds": 0.015, "hoaMo": 556, "insurance": 3500, "elecMo": 300, "waterMo": 120, "netMo": 90, "supplies": 1800, "rm": 0.03, "capres": 0.02, "furn": 0.02, "acct": 1200, "setup": 0}}};
+const GLOBAL={"get": 0.04712, "tat": 0.11, "otat": 0.03, "tv1": 9.0, "tv2": 11.5, "regRenew": 511.75000000000006, "regInit": 1048.5, "closeCash": 0.01, "closeFin": 0.025, "down": 0.25, "rateConv": 0.0725, "rateDscr": 0.06875, "term": 30, "incTax": 0.48, "depLife": 39.0, "app": 0.03, "gRev": 0.02, "gExp": 0.03, "sell": 0.06, "hysa": 0.044, "tbill": 0.04552, "t10": 0.05056};
+const SHARE=[0.09619864682181505, 0.09281477482305774, 0.08693328301569384, 0.09273420644213494, 0.0779901927332638, 0.11344028033929279, 0.11187604522367676, 0.05776752912164271, 0.07295466892558922, 0.041863330727483335, 0.0908627640900603, 0.06456427773628955];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const FIELDS=[
+ ['grp','Revenue'],
+ ['price','List price ($)','$'],['assessed','2026 assessed value ($)','$','City tax value; drives property tax'],
+ ['occ','Occupancy (% of nights)','%','Nights booked / 365'],['adr','Nightly rate, lodging only ($)','$','Before cleaning fee and tax'],['stay','Average stay (nights)','n'],['cleanFee','Cleaning fee charged to guest ($ per stay)','$'],
+ ['grp','Fees and cleaning'],
+ ['cleanCost','Cleaning cost ($ per turnover)','$'],['platform','Airbnb and VRBO fees (% of revenue)','%'],['refunds','Guest refunds and adjustments (% of revenue)','%'],
+ ['grp','Fixed and running costs'],
+ ['hoaMo','HOA association + maintenance ($ per month)','$'],['insurance','Insurance, STR policy ($ per year)','$'],['elecMo','Electric ($ per month)','$'],['waterMo','Water and sewer ($ per month)','$'],['netMo','Internet and TV ($ per month)','$'],['supplies','Supplies ($ per year)','$'],
+ ['rm','Repairs and maintenance (% of revenue)','%'],['capres','Capital reserve (% of revenue)','%'],['furn','Furnishing refresh (% of revenue)','%'],['acct','Accounting and GET / TAT filing ($ per year)','$'],
+ ['grp','Hawaii taxes and fees (published rates)'],
+ ['get','GET passed on / owed (%)','%','4.712% max pass on; 4.5% statutory'],['tat','State TAT 2026 (%)','%'],['otat','Oahu TAT (%)','%'],['tv1','Property tax, first $800,000 ($ per $1,000)','n2'],['tv2','Property tax, above $800,000 ($ per $1,000)','n2'],['regRenew','STR registration renewal ($ per year)','$','$500 + 2.35% city fee'],['regInit','STR registration + licenses, first year ($)','$'],
+ ['grp','Purchase and loan'],
+ ['setup','Furnishing and setup if not included ($)','$'],['closeCash','Closing costs, all cash (% of price)','%'],['closeFin','Closing and loan costs, financed (% of price)','%'],['down','Down payment (% of price)','%'],['rateConv','Loan rate, conventional (%)','%'],['rateDscr','Loan rate, DSCR (%)','%'],['term','Loan term (years)','n'],
+ ['grp','Income tax and growth'],
+ ['incTax','Income tax rate, illustration (%)','%'],['depLife','Depreciation life (years)','n'],['bldShare','Building share of assessed value (%)','%'],['app','Appreciation per year (%)','%'],['gRev','Revenue growth per year (%)','%'],['gExp','Expense growth per year (%)','%'],['sell','Cost of selling in year 5 (% of price)','%'],
+ ['grp','Savings comparison rates'],
+ ['hysa','Savings APY (%)','%'],['tbill','6 month T-bill (%)','%'],['t10','10 year Treasury (%)','%']
+];
+let cur='40', S={};
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>{const s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return v<-0.5*Math.pow(10,-d)?'($'+s+')':'$'+s};
+const pc=(v,d=1)=>{const s=(Math.abs(v)*100).toFixed(d)+'%';return v<0?'('+s+')':s};
+function pmtA(rate,n,pv){const r=rate/12,N=n*12;return pv*r/(1-Math.pow(1+r,-N))*12}
+function balAfter(rate,n,pv,y){const r=rate/12,N=n*12,m=pv*r/(1-Math.pow(1+r,-N)),k=y*12;return pv*Math.pow(1+r,k)-m*(Math.pow(1+r,k)-1)/r}
+function ptax(av,s){return s.tv1*Math.min(av,800000)/1000+s.tv2*Math.max(av-800000,0)/1000}
+function year1(s,mg,o){o=o||{};const occ=o.occ!==undefined?o.occ:s.occ,adr=o.adr!==undefined?o.adr:s.adr,share=o.share!==undefined?o.share:s.share;
+ const nights=Math.min(1,occ)*365,stays=nights/s.stay;const r={nights,stays,occ:nights/365};
+ r.lodging=nights*adr;r.cleanfees=stays*s.cleanFee;r.gross=r.lodging+r.cleanfees;
+ r.getColl=share*r.gross*s.get;r.tatColl=share*r.gross*(s.tat+s.otat);r.getPaid=-r.gross*s.get;r.tatPaid=-r.gross*s.tat;r.otatPaid=-r.gross*s.otat;
+ r.taxnet=r.getColl+r.tatColl+r.getPaid+r.tatPaid+r.otatPaid;
+ r.platform=-r.gross*s.platform;r.refunds=-r.gross*s.refunds;r.cleancost=-stays*s.cleanCost;r.mgmt=-r.gross*mg;
+ r.hoa=-12*s.hoaMo;r.ptax=-ptax(s.assessed,s);r.ins=-s.insurance;r.elec=-12*s.elecMo;r.water=-12*s.waterMo;r.net=-12*s.netMo;r.supplies=-s.supplies;
+ r.rm=-r.gross*s.rm;r.capres=-r.gross*s.capres;r.furn=-r.gross*s.furn;r.reg=-s.regRenew;r.acct=-s.acct;
+ r.costs=r.platform+r.refunds+r.cleancost+r.mgmt+r.hoa+r.ptax+r.ins+r.elec+r.water+r.net+r.supplies+r.rm+r.capres+r.furn+r.reg+r.acct;
+ r.noi=r.gross+r.taxnet+r.costs;r.cap=r.noi/s.price;
+ r.setupTotal=s.setup+s.regInit;
+ const bs=s.bldShare;
+ r.ac={cash:s.price*(1+s.closeCash)+r.setupTotal};r.ac.dep=s.price*(1+s.closeCash)*bs/s.depLife;r.ac.taxable=r.noi-r.ac.dep;r.ac.tax=Math.max(0,r.ac.taxable)*s.incTax;
+ r.ac.cf=r.noi;r.ac.at=r.noi-r.ac.tax;r.ac.ds=0;r.ac.dscr=null;r.ac.intr=0;
+ for(const [k,rate] of [['conv',s.rateConv],['dscr',s.rateDscr]]){
+  const loan=s.price*(1-s.down),cash=s.price*s.down+s.price*s.closeFin+r.setupTotal,ds=pmtA(rate,s.term,loan),intr=ds-(balAfter(rate,s.term,loan,0)-balAfter(rate,s.term,loan,1));
+  const dep=s.price*(1+s.closeFin)*bs/s.depLife,cf=r.noi-ds,taxable=r.noi-intr-dep,tax=Math.max(0,taxable)*s.incTax;
+  r[k]={loan,cash,ds,intr,dep,cf,taxable,tax,at:cf-tax,dscr:r.noi/ds,rate}}
+ return r}
+function pick(r,fin){const x=r[fin];return fin==='ac'?{cash:r.ac.cash,cf:r.noi,at:r.ac.at,ds:0,dscr:null,dep:r.ac.dep,intr:0,tax:r.ac.tax,taxable:r.ac.taxable,loan:0}:x}
+function irr(f){let lo=-.9,hi=1;const g=r=>f.reduce((a,c,i)=>a+c/Math.pow(1+r,i),0);for(let i=0;i<200;i++){const m=(lo+hi)/2;if(g(m)>0)lo=m;else hi=m}return(lo+hi)/2}
+function readState(){const s=Object.assign({},S);return s}
+function build(){
+ const box=$('inputs');box.innerHTML='<h4>EDIT THE YELLOW BOXES</h4>';
+ let html='';FIELDS.forEach(f=>{if(f[0]==='grp'){html+='<div class="grp">'+f[1].toUpperCase()+'</div>';return}
+  html+='<div class="f"><label>'+f[1]+(f[3]?'<small>'+f[3]+'</small>':'')+'</label><input type="number" step="any" data-k="'+f[0]+'" data-t="'+f[2]+'"></div>'});
+ box.insertAdjacentHTML('beforeend',html);
+ box.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{const t=i.dataset.t;let v=parseFloat(i.value);if(isNaN(v))v=0;S[i.dataset.k]=(t==='%')?v/100:v;run()}));
+ const tabs=$('tabs');Object.keys(PRESETS).forEach(k=>{const b=document.createElement('button');b.className='tab';b.textContent=PRESETS[k].name;b.onclick=()=>{cur=k;load();};b.dataset.k=k;tabs.appendChild(b)});
+ $('reset').onclick=load;['mgsel','finsel','shsel'].forEach(id=>$(id).addEventListener('change',run));
+}
+function load(){S=Object.assign({},GLOBAL,PRESETS[cur].v);S.share=1;
+ document.querySelectorAll('#inputs input').forEach(i=>{const t=i.dataset.t,v=S[i.dataset.k];i.value=(t==='%')?+(v*100).toFixed(4):+(+v).toFixed(4)});
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k===cur));$('shsel').value='1';
+ $('presetnote').textContent=PRESETS[cur].note;run()}
+function row(label,tag,val,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+label+(tag?'<span class="tag t-'+tag+'">'+tag+'</span>':'')+'</td><td'+(val<0?' class="neg"':'')+'>'+fmtv(val)+'</td></tr>'}
+let fmtv=v=>fmt(v);
+function run(){
+ S.share=parseFloat($('shsel').value);const mg=parseFloat($('mgsel').value),fin=$('finsel').value;
+ const r=year1(S,mg),p=pick(r,fin);const act=PRESETS[cur].actual,A=act?'ACTUAL':'ESTIMATE';
+ const cocPre=p.cf/p.cash,payback=p.cf>0?p.cash/p.cf:null;
+ const mo=p.ds/12;
+ const cells=[['Nightly rate (all in)',fmt(r.gross/r.nights),'incl. cleaning fee, before tax'],['Occupancy',pc(r.occ),Math.round(r.nights)+' nights'],['Gross revenue',fmt(r.gross),'per year'],['NOI',fmt(r.noi),fmt(r.noi/12)+' a month'],['Cap rate',pc(r.cap,2),'NOI / price'],
+  ['Mortgage per month',fin==='ac'?'none':fmt(mo),fin==='ac'?'all cash':pc(fin==='conv'?S.rateConv:S.rateDscr,2)+', '+S.term+' yr'],['Annual cash flow',fmt(p.cf),fmt(p.cf/12)+' a month, before income tax'],['Cash invested',fmt(p.cash),'down + closing + setup'],['Cash on cash',pc(cocPre,2),'before income tax'],['Payback',payback?payback.toFixed(0)+' years':'no payback','years to earn back cash'],
+  ['After tax annual net',fmt(p.at),fmt(p.at/12)+' a month'],['DSCR',p.dscr?p.dscr.toFixed(2):'n/a','NOI / loan payment']];
+ $('snap').innerHTML=cells.map(c=>'<div><div class="k">'+c[0]+'</div><div class="v'+(c[1].startsWith('(')?' neg':'')+'">'+c[1]+'</div><div class="s">'+c[2]+'</div></div>').join('');
+ $('snapnote').textContent='Cash on cash uses cash invested = down payment + closing costs + furnishing and setup (including STR registration and tax licenses). Management '+(mg*100)+'%, '+({ac:'all cash',conv:'financed A',dscr:'financed B (DSCR)'})[fin]+', GET and TAT '+(S.share?'charged to guests on top':'absorbed by owner')+'.';
+ let t='<tr><th>Line</th><th>Per year</th></tr>';
+ t+='<tr class="sec"><td colspan=2>WHAT COMES IN</td></tr>'+row('Lodging revenue (nights x rate)',A,r.lodging)+row('Cleaning fees collected','ESTIMATE',r.cleanfees)+row('GROSS BOOKING REVENUE',A,r.gross,'tot');
+ t+='<tr class="sec"><td colspan=2>HAWAII GET AND TAT</td></tr>'+row('GET and TAT collected from guests','LAW',r.getColl+r.tatColl)+row('GET paid to State ('+(S.get*100).toFixed(3)+'%)','LAW',r.getPaid)+row('State TAT paid ('+(S.tat*100).toFixed(2)+'%)','LAW',r.tatPaid)+row('Oahu TAT paid to City ('+(S.otat*100).toFixed(2)+'%)','LAW',r.otatPaid)+row('NET GET AND TAT COST TO YOU','',r.taxnet,'tot');
+ t+='<tr class="sec"><td colspan=2>COSTS OF RUNNING IT</td></tr>'+row('Airbnb and VRBO fees',A,r.platform)+row('Guest refunds and adjustments','ESTIMATE',r.refunds)+row('Cleaning cost','ESTIMATE',r.cleancost)+row('Property management ('+(mg*100)+'%)','ESTIMATE',r.mgmt)+row('HOA association + maintenance',A,r.hoa)+row('Honolulu property tax (Transient Vacation class)','LAW',r.ptax)+row('Insurance','ESTIMATE',r.ins)+row('Electric','ESTIMATE',r.elec)+row('Water and sewer','ESTIMATE',r.water)+row('Internet and TV','ESTIMATE',r.net)+row('Supplies','ESTIMATE',r.supplies)+row('Repairs and maintenance','ESTIMATE',r.rm)+row('Capital reserve','ESTIMATE',r.capres)+row('Furnishing refresh','ESTIMATE',r.furn)+row('STR registration renewal','LAW',r.reg)+row('Accounting, GET and TAT filing','ESTIMATE',r.acct)+row('TOTAL COSTS','',r.costs,'tot');
+ t+='<tr class="sec"><td colspan=2>WHAT YOU KEEP</td></tr>'+row('NET OPERATING INCOME (NOI)','',r.noi,'key');
+ if(fin!=='ac'){t+=row('Loan payment (principal + interest)','',-p.ds)+row('CASH FLOW AFTER LOAN, before income tax','',p.cf,'tot')}
+ t+=row('Depreciation (building)','',p.dep)+(fin!=='ac'?row('Loan interest, year 1','',p.intr):'')+row('Taxable income','',p.taxable)+row('Estimated income tax (no benefit for a loss)','ESTIMATE',-p.tax)+row('ANNUAL NET after estimated income tax','',p.at,'key')+row('MONTHLY NET after estimated income tax','',p.at/12,'key');
+ $('net').innerHTML=t;
+ // monthly
+ const pv=S.platform+S.refunds+mg+S.rm+S.capres+S.furn+(1-S.share)*(S.get+S.tat+S.otat),cl=-r.cleancost/r.gross,fx=-(r.hoa+r.ptax+r.ins+r.elec+r.water+r.net+r.supplies+r.reg+r.acct);
+ const mv=SHARE.map(s=>{const rev=r.gross*s;const noi=rev*(1-pv-cl)-fx/12;return {noi,cf:noi-p.ds/12}});
+ const mx=Math.max(...mv.map(x=>Math.max(x.noi,x.cf,0)))*1.15||1,mn=Math.min(0,...mv.map(x=>Math.min(x.noi,x.cf)))*1.15,W=720,H=210,pl=44,pb=24,pt=12,bw=(W-pl-8)/12;
+ const sy=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+ let sv='<svg viewBox="0 0 '+W+' '+H+'" width="100%">';
+ [mx,mx/2,0,mn/2,mn].forEach(v=>{if(Math.abs(v)<1&&v!==0)return;const k=Math.round(Math.abs(v)/100)/10;sv+='<text x="'+(pl-5)+'" y="'+(sy(v)+3)+'" text-anchor="end" font-size="9" fill="#5E584F">'+(v<0?'-':'')+'$'+k.toFixed(1)+'k</text><line x1="'+pl+'" x2="'+(W-8)+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="#eee5d6"/>'});
+ sv+='<line x1="'+pl+'" x2="'+(W-8)+'" y1="'+sy(0)+'" y2="'+sy(0)+'" stroke="#bfae8a"/>';
+ mv.forEach((m,i)=>{const x=pl+i*bw+bw*.12,w=bw*.34;[[m.noi,'#9A7340'],[m.cf,fin==='ac'?'#9A7340':'#1F2A44']].forEach((q,j)=>{if(fin==='ac'&&j==1)return;const v=q[0],top=sy(Math.max(v,0)),bot=sy(Math.min(v,0));const est=!act;sv+='<rect x="'+(x+j*bw*.38)+'" y="'+top+'" width="'+(fin==='ac'?bw*.7:w)+'" height="'+Math.max(bot-top,1)+'" fill="'+(est?'#fff':q[1])+'" stroke="'+q[1]+'" stroke-width="'+(est?1.3:0)+'" '+(est?'stroke-dasharray="3 2"':'')+'/>'});
+  sv+='<text x="'+(pl+i*bw+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#5E584F">'+MONTHS[i]+'</text>'});
+ sv+='</svg>';$('chart').innerHTML=sv;
+ $('mtab').innerHTML='<tr><th></th>'+MONTHS.map(m=>'<th>'+m+'</th>').join('')+'</tr><tr><td>NOI</td>'+mv.map(m=>'<td'+(m.noi<0?' class="neg"':'')+'>'+Math.round(m.noi/100)/10+'k</td>').join('')+'</tr>'+(fin==='ac'?'':'<tr><td>After loan</td>'+mv.map(m=>'<td'+(m.cf<0?' class="neg"':'')+'>'+Math.round(m.cf/100)/10+'k</td>').join('')+'</tr>');
+ $('mnote').textContent=act?'Shape of the year is the actual 2025 Airbnb monthly earnings for 84-816 Maiola #40, scaled to your numbers. Gold = NOI, navy = after loan payment. Fixed costs spread evenly.':'No income report exists for this home yet, so every month is an ESTIMATE using the #40 seasonal shape (dashed bars).';
+ // scenarios
+ let sc='<tr><th>Scenario</th><th>NOI</th><th>Cash on cash</th><th>Cash flow per month</th></tr>';
+ [['Conservative',-.10,-.10],['Expected',0,0],['Best',.05,.075]].forEach(([n,do_,da])=>{const q=year1(S,mg,{occ:S.occ+do_,adr:S.adr*(1+da)}),pp=pick(q,fin);sc+='<tr><td>'+n+' (occupancy '+(do_>=0?'+':'')+Math.round(do_*100)+' pts, rate '+(da>=0?'+':'')+(da*100).toFixed(1)+'%)</td><td>'+fmt(q.noi)+'</td><td>'+pc(pp.cf/pp.cash,2)+'</td><td'+(pp.cf<0?' class="neg"':'')+'>'+fmt(pp.cf/12)+'</td></tr>'});
+ $('scen').innerHTML=sc;
+ // targets (all cash)
+ const stays=r.stays;const fixed=fx;const pvv=pv;
+ let tg='<tr><th>Target</th><th>Nightly rate needed (all in)</th><th>Occupancy needed</th><th>Price that works</th></tr>';
+ [.06,.08].forEach(tt=>{const need=tt*r.ac.cash;const adrL=((need+fixed+stays*S.cleanCost)/(1-pvv)-stays*S.cleanFee)/r.nights;const allin=adrL+stays*S.cleanFee/r.nights;
+  const a=(S.adr+S.cleanFee/S.stay)*(1-pvv)-S.cleanCost/S.stay;const oc=(need+fixed)/a/365;const price=(r.noi/tt-r.setupTotal)/(1+S.closeCash);
+  tg+='<tr><td>'+(tt*100)+'% cash on cash</td><td>'+fmt(allin)+'</td><td>'+(oc>1?'over 100%':pc(oc))+'</td><td>'+fmt(price)+'</td></tr>'});
+ $('targ').innerHTML=tg;
+ // savings
+ const c=r.ac.cash;$('sav').innerHTML='<tr><th>Same all cash amount ('+fmt(c)+')</th><th>Per year</th></tr><tr><td>Savings at '+pc(S.hysa,2)+'</td><td>'+fmt(c*S.hysa)+'</td></tr><tr><td>6 month T-bill at '+pc(S.tbill,2)+'</td><td>'+fmt(c*S.tbill)+'</td></tr><tr><td>10 year note at '+pc(S.t10,2)+'</td><td>'+fmt(c*S.t10)+'</td></tr><tr class="key"><td>This home NOI, all cash, '+(mg*100)+'% management</td><td>'+fmt(r.noi)+'</td></tr>';
+ // five year
+ const rate=fin==='dscr'?S.rateDscr:S.rateConv;const loan=fin==='ac'?0:p.loan,ds=fin==='ac'?0:p.ds;const fl=[-p.cash];let tot=0;let rows='<tr><th>Year</th><th>NOI</th><th>Cash flow</th><th>Loan balance</th><th>Home value</th></tr>';
+ for(let y=1;y<=5;y++){const rev=r.gross*Math.pow(1+S.gRev,y-1),fxy=fx*Math.pow(1+S.gExp,y-1),noi=rev*(1-pvv-cl)-fxy,cf=noi-ds,bal=fin==='ac'?0:balAfter(rate,S.term,loan,y),val=S.price*Math.pow(1+S.app,y);tot+=cf;fl.push(cf);
+  rows+='<tr><td>'+y+'</td><td>'+fmt(noi)+'</td><td'+(cf<0?' class="neg"':'')+'>'+fmt(cf)+'</td><td>'+fmt(bal)+'</td><td>'+fmt(val)+'</td></tr>';
+  if(y===5){const eq=val*(1-S.sell)-bal;fl[5]+=eq;rows+='<tr class="tot"><td>Cash back from selling in year 5</td><td></td><td></td><td></td><td>'+fmt(eq)+'</td></tr><tr class="key"><td>Total gain or loss over 5 years</td><td></td><td></td><td></td><td'+((tot+eq-p.cash)<0?' class="neg"':'')+'>'+fmt(tot+eq-p.cash)+'</td></tr><tr class="key"><td>Estimated yearly return (IRR)</td><td></td><td></td><td></td><td>'+pc(irr(fl),1)+'</td></tr>'}}
+ $('five').innerHTML=rows;
+}
+build();(function(){const q=new URLSearchParams(location.search);if(q.get('home'))cur=q.get('home');load();if(q.get('mg'))$('mgsel').value=q.get('mg');if(q.get('fin'))$('finsel').value=q.get('fin');if(q.get('sh'))$('shsel').value=q.get('sh');run()})();
+</script></body></html>
