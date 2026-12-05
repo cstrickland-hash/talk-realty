@@ -42,7 +42,7 @@ p.secsub{color:var(--mute);margin:0 0 12px;font-size:13.5px}
 .nm{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;font-weight:600;line-height:1.1}
 .row1{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .pr{font-size:20px;font-weight:600;color:var(--navy)}
-.big{text-align:right}.big b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;line-height:1;color:var(--pos);font-weight:600}.big span{font-size:11.5px;color:var(--mute)}
+.big{text-align:right}.big b.neg{color:#8A4B2D}.big b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;line-height:1;color:var(--pos);font-weight:600}.big span{font-size:11.5px;color:var(--mute)}
 .facts{display:flex;flex-wrap:wrap;gap:6px}.facts span{background:var(--ivory);border-radius:999px;padding:4px 10px;font-size:12.5px;color:#3E434B}
 details.more{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
 details.more summary{font-size:13.5px;font-weight:600;color:var(--gold)}details.more summary:after{content:" ▾"}details.more[open] summary:after{content:" ▴"}
@@ -73,6 +73,7 @@ section.fine li{margin:5px 0;font-size:13.5px;color:#3E434B}
 .chips button.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
 #map{height:62vh;min-height:360px;border-radius:16px;border:1px solid var(--line);margin-bottom:14px;display:none}#map.on{display:block}
 .phw{position:relative}.hrt{position:absolute;z-index:2;bottom:8px;left:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:18px;line-height:34px;cursor:pointer;color:#B23A48;padding:0}
+.nmx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#FBF9F4;border:1px solid var(--line);border-radius:12px;padding:8px 6px}.nmx div{text-align:center}.nmx span{display:block;font-size:10.5px;color:var(--mute);letter-spacing:.03em;line-height:1.25}.nmx b{display:block;font-size:15px;color:var(--navy);margin-top:2px;line-height:1.2}.nmx b.neg{color:#8A4B2D}.nmn{font-size:11.5px;color:var(--mute);margin:2px 2px 0}.pdfl{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--gold);text-decoration:none;border:1px solid var(--gold2);border-radius:10px;padding:7px 8px}
 .seebtn{border:0;border-top:1px solid var(--line);background:none;padding:9px 0 0;text-align:left;font:inherit;font-size:13.5px;font-weight:600;color:var(--gold);cursor:pointer}
 .ov{position:fixed;inset:0;background:rgba(15,27,45,.45);z-index:50;display:none}.ov.on{display:block}
 .dw{position:fixed;z-index:60;background:#fff;overflow-y:auto;transition:transform .25s ease;left:0;right:0;bottom:0;max-height:92vh;border-radius:20px 20px 0 0;transform:translateY(105%)}
@@ -91,7 +92,7 @@ section.fine li{margin:5px 0;font-size:13.5px;color:#3E434B}
 .hm .cons{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#4A4F58;line-height:1.4}.hm .cons input{margin-top:2px;flex:none;width:16px;height:16px}
 .hm .skip{border:0;background:none;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}.hm .err{color:#B23A48;font-size:13px;display:none}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 18px 30px;max-width:900px;margin:0 auto}
-</style></head><body data-stamp="202612041719">
+</style></head><body data-stamp="202612042011">
 <header><div class="eb">Talk Realty · Oahu · December 2026</div><h1>What an Oahu income property could earn</h1><div class="sub">Fee simple duplexes to apartment buildings, mixed use and commercial. Pick cash or loan.</div></header>
 <div class="wrap">
 <div class="panel"><div class="seg" id="seg"><button data-m="cash" class="on">Paying cash</button><button data-m="loan">With a loan</button></div>
@@ -163,12 +164,16 @@ async function hSubmit(e){e.preventDefault();const f=e.target,fd=new FormData(f)
  else{$("hmBtn").disabled=false;$("hmErr").textContent="Could not save right now. Please try again, or text Christopher at (808) 320-4509.";$("hmErr").style.display="block"}
  return false}
 function photo(x,cls,inner){const href=x.zillow||x.link;return href?`<a class="${cls}" href="${href}" target="_blank" rel="noopener" style="background-image:url('${x.photo}')" aria-label="Photos of ${esc(x.name)}">${inner}${x.zillow?'<span class="z">Photos ↗</span>':''}</a>`:`<div class="${cls}" style="background-image:url('${x.photo}')">${inner}</div>`}
+function nmStrip(x){const n=x.nm;if(!n)return "";const neg=n.net<=0;
+ return `<div class="nmx"><div><span>Net a year</span><b class="${neg?"neg":""}">${money(n.net)}</b></div><div><span>All-cash return</span><b class="${n.coc<=0?"neg":""}">${pc(n.coc)}</b></div><div><span>Down to cash flow</span><b>${esc(n.down)}</b></div></div><div class="nmn">${esc(n.mg)}, after all costs. ${money(n.net/12)}/mo net.</div><a class="pdfl" href="${n.pdf}" target="_blank" rel="noopener">Download the numbers (PDF)</a>`}
+function nmDrawer(x){const n=x.nm;if(!n)return "";
+ return `<h5>Our calculator (${esc(n.mg)})</h5><div class="dl">${row("Net income a year",money(n.net))}${row("Net income a month",money(n.net/12))}${row("All-cash return (after about 2% closing)",pc(n.coc))}${row("Down payment needed to cash flow",esc(n.down))}${row("Return at 25% down",pc(n.coc25)+" ("+money(n.cf25m)+"/mo after loan)")}</div><div class="note">${esc(n.rate)} <a class="pdfl" style="margin-top:8px" href="${n.pdf}" target="_blank" rel="noopener">Download the numbers (PDF)</a></div>`}
 function card(x,i,top){const c=calc(x);
- const big=mode==="cash"?`<b>${pc(c.ret)}</b><span>cash return a year</span>`:`<b>${pc(c.ret)}</b><span>return on your cash</span>`;
+ const big=mode==="cash"?`<b class="${c.ret<=0?"neg":""}">${pc(c.ret)}</b><span>cash return a year</span>`:`<b class="${c.ret<=0?"neg":""}">${pc(c.ret)}</b><span>return on your cash</span>`;
  const facts=[...x.facts,(mode==="cash"?money(c.cf)+"/mo net":money(c.cf)+"/mo after loan")].map(f=>`<span>${esc(f)}</span>`).join("");
  return `<div class="card${top?" top":""}"><div class="phw">${photo(x,"ph",`<span class="rk">${top?"Top pick ":"No. "}${i}</span><span class="ch">${esc(x.chip)}</span>`)}${heart(x.mls)}</div>
 <div class="bd"><div class="nm">${esc(x.name)}</div><div class="row1"><div class="pr">${kfmt(x.price)}</div><div class="big">${big}</div></div><div class="facts">${facts}</div>
-<button class="seebtn" type="button" onclick="openD('${x.mls}')">See the numbers ›</button>
+${nmStrip(x)}<button class="seebtn" type="button" onclick="openD('${x.mls}')">See the numbers ›</button>
 <div class="act">${btns(x)}</div></div></div>`}
 function btns(x){return x.link?`<a class="btn dark" href="${x.link}" target="_blank" rel="noopener">View listing</a><a class="btn" href="#talk" onclick="closeD();pre('${esc(x.name).replace(/'/g,"")} (MLS ${x.mls})')">Ask about it</a>`:`<a class="btn dark" href="#talk" onclick="closeD();pre('${esc(x.name).replace(/'/g,"")} (MLS ${x.mls}): please send details')">Request details</a>`}
 const row=(k,v)=>`<span>${k}</span><b>${v==null||v===""?NA:v}</b>`;
@@ -183,9 +188,9 @@ function openD(m){const x=D.find(y=>y.mls===m);if(!x)return;const c=calc(x),L=ca
  let risk=row("Fee simple",esc(v.fs))+row("Flood zone (FEMA)",esc(v.flood))+row("Tsunami / hurricane",esc(v.haz))+row("Special assessments",esc(v.special))+(CFG.kind==="str"?row("Nightly rental rules",esc(v.rules))+row("Zoning",esc(v.zoning)):row("Zoning",esc(v.zoning))+row("Density / ADU",esc(v.adu)));
  const src=x.real?`<span class="tag">${esc(x.realLabel)}${x.period?" · "+esc(x.period):""}</span>`:`<span class="tag m">Estimate</span>`;
  $("dw").innerHTML=`<button class="x" type="button" aria-label="Close" onclick="closeD()">×</button>${photo(x,"dph","")}<div class="in">
-<h3>${esc(x.name)}</h3><div class="row1"><div class="pr">${kfmt(x.price)}</div><div class="big"><b>${pc(c.ret)}</b><span>${mode==="cash"?"cash return a year":"return on your cash"}</span></div></div>
+<h3>${esc(x.name)}</h3><div class="row1"><div class="pr">${kfmt(x.price)}</div><div class="big"><b class="${c.ret<=0?"neg":""}">${pc(c.ret)}</b><span>${mode==="cash"?"cash return a year":"return on your cash"}</span></div></div>
 <div class="note">${esc(x.addr)} · MLS ${x.mls}</div>
-<h5>Returns</h5><div class="dl">${ret}</div><div class="note">${src} ${esc(x.srcText)}</div>${x.altNote?`<div class="note">${esc(x.altNote)}</div>`:""}
+${nmDrawer(x)}<h5>Returns</h5><div class="dl">${ret}</div><div class="note">${src} ${esc(x.srcText)}</div>${x.altNote?`<div class="note">${esc(x.altNote)}</div>`:""}
 <h5>Investor snapshot</h5><div class="dl">${snap}</div>
 <h5>Rent upside</h5><div class="note">${esc(v.rent||NA)}</div>
 <h5>Condition and updates (estimate)</h5><div class="est"><b>${esc(x.cond)}</b><br>${upd}<br>Upkeep reserve: ${money(x.reserve)} a year, ${esc(x.reserveNote)}.</div>
@@ -201,18 +206,19 @@ function pre(t){const m=document.querySelector('#leadForm [name=message]');if(!m
 function fval(id){return $(id)?$(id).value:""}
 function beNote(){let best=null;D.forEach(x=>{const t=terms(x),f=pmt(1,t.r,t.n)*12;const noi=self()&&x.noiS!=null?x.noiS:x.noi;const d=1-noi/(f*x.price);if(noi>0&&(!best||d<best.d))best={x,d}});
  if(!best)return "";const need=Math.max(0,Math.ceil(best.d*100/5)*5);return need>=100?"At these rates even the best one only works paying cash.":`${esc(best.x.name)} starts to cash flow at about ${need}% down.`}
-const CHF={saved:x=>SAVED.has(x.mls),turnkey:x=>x.cond==="Turnkey",real:x=>!!x.real,u500:x=>x.price<500000,u1m:x=>x.price<1000000,small:x=>x.units>=2&&x.units<=4,
+const CHF={saved:x=>SAVED.has(x.mls),pos:x=>{const c=calc(x);return c.ret>0&&c.cf>0},turnkey:x=>x.cond==="Turnkey",real:x=>!!x.real,u500:x=>x.price<500000,u1m:x=>x.price<1000000,small:x=>x.units>=2&&x.units<=4,
  zonex:x=>/^Zone X/.test((x.inv||{}).flood||""),pcut:x=>/cut|from/.test((x.inv||{}).pchg||""),adu:x=>/ADU may/.test((x.inv||{}).adu||""),new30:x=>(x.inv||{}).dom!=null&&x.inv.dom<=30};
 let LAST=[];
-function render(){const all=D.map(x=>({x,c:calc(x)})).filter(o=>o.c.ret>0&&o.c.cf>0);const rank=[...all].sort((a,b)=>b.c.ret-a.c.ret);
- $("hint").textContent=mode==="cash"?"Cash return = yearly net income ÷ price.":"Return on your cash = yearly cash flow after the mortgage ÷ what you put in.";
+function render(){const scored=D.map(x=>({x,c:calc(x)}));const money=scored.filter(o=>o.c.ret>0&&o.c.cf>0);const all=CFG.kind==="str"?scored:money;const picks=[...money].sort((a,b)=>b.c.ret-a.c.ret);
+ const rank=[...all].sort((a,b)=>b.c.ret-a.c.ret);
+ $("hint").textContent=mode==="cash"?(CFG.kind==="str"?"Cash return = yearly net income ÷ price. Every listing is shown, including those that are negative even at all-cash.":"Cash return = yearly net income ÷ price."):(CFG.kind==="str"?"Return on your cash = yearly cash flow after the mortgage ÷ what you put in. Every listing is shown; many will be negative at 25% down.":"Return on your cash = yearly cash flow after the mortgage ÷ what you put in.");
  $("picksSub").textContent=mode==="cash"?"Highest cash return first.":"Highest return on your cash with these loan terms.";
- $("picks").innerHTML=rank.length?rank.slice(0,3).map((o,i)=>card(o.x,i+1,true)).join(""):`<div class="empty">With these loan terms none of them cash flow after the mortgage, which is common at today's rates. ${beNote()} Try a bigger down payment under Adjust loan terms.</div>`;
- const pr=fval("fPrice").split("-").map(Number),mr=+fval("fRet")||0,ar=fval("fArea"),ty=fval("fType"),bd=fval("fBeds"),un=fval("fUnits"),src=fval("fSrc"),cd=fval("fCond"),q=$("q").value.trim().toLowerCase();
- let L=all.filter(({x,c})=>(!pr[1]||(x.price>=pr[0]&&x.price<=pr[1]))&&c.ret>=mr&&(!ar||x.area===ar)&&(!ty||x.type===ty)&&(!bd||(bd==="3"?x.beds>=3:String(x.beds)===bd))&&(!un||(x.units&&x.units>=+un.split("-")[0]&&x.units<=+un.split("-")[1]))&&(!src||(src==="real")===!!x.real)&&(!cd||x.cond===cd)
+ $("picks").innerHTML=picks.length?picks.slice(0,3).map((o,i)=>card(o.x,i+1,true)).join(""):`<div class="empty">With these loan terms none of them cash flow after the mortgage, which is common at today's rates. ${beNote()} Try a bigger down payment under Adjust loan terms.</div>`;
+ const pr=fval("fPrice").split("-").map(Number),retMin=fval("fRet"),ar=fval("fArea"),ty=fval("fType"),bd=fval("fBeds"),un=fval("fUnits"),src=fval("fSrc"),cd=fval("fCond"),q=$("q").value.trim().toLowerCase();
+ let L=all.filter(({x,c})=>(!pr[1]||(x.price>=pr[0]&&x.price<=pr[1]))&&(retMin===""||c.ret>=+retMin)&&(!ar||x.area===ar)&&(!ty||x.type===ty)&&(!bd||(bd==="3"?x.beds>=3:String(x.beds)===bd))&&(!un||(x.units&&x.units>=+un.split("-")[0]&&x.units<=+un.split("-")[1]))&&(!src||(src==="real")===!!x.real)&&(!cd||x.cond===cd)
    &&(!q||(x.name+" "+x.addr+" "+x.area+" "+x.mls).toLowerCase().includes(q))&&[...CH].every(k=>CHF[k](x)));
  const so=$("fSort").value,k={ret:o=>-o.c.ret,cf:o=>-o.c.cf,pa:o=>o.x.price,pd:o=>-o.x.price,ppsf:o=>(o.x.inv||{}).ppsf||1e9,dom:o=>(o.x.inv||{}).dom??1e9}[so];L.sort((a,b)=>k(a)-k(b)||b.c.ret-a.c.ret);
- const pos=new Map(rank.map((o,i)=>[o.x.mls,i+1]));$("count").textContent=`${L.length} of ${all.length} that make money`;
+ const pos=new Map(rank.map((o,i)=>[o.x.mls,i+1]));$("count").textContent=CFG.kind==="str"?`${L.length} of ${all.length} listings`:`${L.length} of ${all.length} that make money`;
  $("grid").innerHTML=L.map(o=>card(o.x,pos.get(o.x.mls),false)).join("")||`<div class="empty">${CH.has("saved")&&!SAVED.size?"Tap the ♡ on any listing to save it here.":"Nothing matches. Try fewer filters or other loan terms."}</div>`;
  LAST=L;if($("map").classList.contains("on"))drawMap()}
 let MAP=null,LAYER=null;
